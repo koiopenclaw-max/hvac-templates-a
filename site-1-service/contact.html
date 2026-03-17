@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакти - КлимаПро Сервиз</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--petrol:#1B2838;--white:#FFFFFF;--orange:#FF6B35;--orange-dark:#e55a28;--gray:#f4f6f8;--text:#333}
+body{font-family:'Barlow',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+h1,h2,h3,h4{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.emergency-banner{background:#c0392b;color:var(--white);text-align:center;padding:10px 20px;font-weight:600;font-size:0.95rem;position:sticky;top:0;z-index:1001}
+.emergency-banner a{color:var(--white);text-decoration:underline}
+nav{background:var(--petrol);padding:0 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:40px;z-index:1000;height:70px}
+.logo{font-family:'Barlow Condensed',sans-serif;color:var(--white);font-size:1.6rem;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{color:var(--white);font-weight:500;font-size:0.95rem;padding:8px 0;position:relative;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--orange);transition:width .3s}
+.nav-links a:hover{color:var(--orange)}
+.nav-links a:hover::after{width:100%}
+.nav-links a.active{color:var(--orange)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:10px}
+.hamburger span{width:28px;height:3px;background:var(--white);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:110px;left:0;right:0;background:var(--petrol);padding:20px;z-index:999}
+.mobile-menu a{display:block;color:var(--white);padding:12px 20px;font-size:1.1rem;border-bottom:1px solid rgba(255,255,255,0.1)}
+.mobile-menu a:hover{color:var(--orange)}
+/* Page Header */
+.page-header{background:linear-gradient(135deg,var(--petrol) 0%,#0f1c2a 100%);padding:80px 40px;text-align:center;position:relative;overflow:hidden}
+.page-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--orange)}
+.page-header h1{color:var(--white);font-size:3rem;margin-bottom:10px}
+.page-header p{color:rgba(255,255,255,0.7);font-size:1.1rem}
+/* Emergency Highlight */
+.emergency-section{background:linear-gradient(135deg,#c0392b 0%,#a93226 100%);padding:40px;text-align:center;color:var(--white)}
+.emergency-section h2{font-size:2rem;margin-bottom:10px}
+.emergency-section p{font-size:1.1rem;opacity:0.9;margin-bottom:15px}
+.emergency-phone{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:800;letter-spacing:3px}
+.emergency-phone a{color:var(--white);border-bottom:3px solid rgba(255,255,255,0.5);padding-bottom:5px;transition:border-color .3s}
+.emergency-phone a:hover{border-color:var(--white)}
+/* Contact Layout */
+.contact-section{max-width:1200px;margin:0 auto;padding:80px 40px;display:grid;grid-template-columns:1.3fr 1fr;gap:60px}
+/* Form */
+.form-area h2{font-size:2rem;color:var(--petrol);margin-bottom:10px}
+.form-area .subtitle{color:#666;margin-bottom:35px;font-size:1rem}
+.form-group{margin-bottom:22px}
+.form-group label{display:block;font-weight:600;color:var(--petrol);margin-bottom:8px;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.5px;font-family:'Barlow Condensed',sans-serif}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 18px;border:2px solid #e0e4e8;border-radius:6px;font-size:1rem;font-family:'Barlow',sans-serif;transition:border-color .3s;background:var(--white);color:var(--text)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,53,0.1)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.btn{display:inline-block;padding:14px 36px;border-radius:4px;font-weight:600;font-size:1rem;transition:all .3s;cursor:pointer;border:none;font-family:'Barlow',sans-serif}
+.btn-orange{background:var(--orange);color:var(--white)}
+.btn-orange:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,107,53,0.4)}
+.btn-full{width:100%;text-align:center;padding:16px;font-size:1.1rem}
+/* Sidebar */
+.contact-sidebar{display:flex;flex-direction:column;gap:25px}
+.info-card{background:var(--gray);border-radius:10px;padding:30px;transition:all .3s}
+.info-card:hover{box-shadow:0 8px 25px rgba(0,0,0,0.08)}
+.info-card h4{color:var(--petrol);font-size:1.1rem;margin-bottom:15px;display:flex;align-items:center;gap:10px}
+.info-card h4 .icon{font-size:1.3rem}
+.info-card p{color:#555;line-height:1.8;font-size:0.95rem}
+.info-card a{color:var(--orange);font-weight:600;transition:color .3s}
+.info-card a:hover{color:var(--orange-dark)}
+.info-card.highlight{background:var(--petrol);color:rgba(255,255,255,0.8)}
+.info-card.highlight h4{color:var(--orange)}
+.info-card.highlight p{color:rgba(255,255,255,0.8)}
+.info-card.highlight a{color:var(--orange)}
+.hours-table{width:100%;margin-top:10px}
+.hours-table tr td{padding:6px 0;font-size:0.9rem}
+.hours-table tr td:last-child{text-align:right;font-weight:600;color:var(--petrol)}
+.info-card.highlight .hours-table tr td:last-child{color:var(--orange)}
+/* Map */
+.map-section{max-width:1200px;margin:0 auto;padding:0 40px 80px}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:2.5rem;color:var(--petrol);margin-bottom:10px}
+.section-title .bar{width:60px;height:4px;background:var(--orange);margin:0 auto}
+.map-placeholder{width:100%;height:400px;background:var(--gray);border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:2px solid #e0e4e8}
+.map-placeholder::before{content:'';position:absolute;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1200&q=60') center/cover;opacity:0.3}
+.map-inner{position:relative;z-index:1;text-align:center;padding:30px}
+.map-inner .pin{font-size:3rem;margin-bottom:10px;display:block}
+.map-inner h3{color:var(--petrol);font-size:1.5rem;margin-bottom:8px}
+.map-inner p{color:#555;font-size:1rem}
+/* Quick Contact Bar */
+.quick-contact{background:var(--petrol);padding:60px 40px}
+.quick-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+.quick-item{padding:30px;border:1px solid rgba(255,255,255,0.1);border-radius:8px;transition:all .3s}
+.quick-item:hover{border-color:var(--orange);background:rgba(255,107,53,0.08)}
+.quick-icon{font-size:2rem;margin-bottom:12px;display:block}
+.quick-item h4{color:var(--white);font-size:1.1rem;margin-bottom:8px}
+.quick-item p{color:rgba(255,255,255,0.6);font-size:0.9rem;margin-bottom:10px}
+.quick-item a{color:var(--orange);font-weight:600;font-size:1.1rem;transition:color .3s}
+.quick-item a:hover{color:var(--white)}
+/* Animations */
+.fade-up{opacity:0;transform:translateY(40px);transition:all .7s ease-out}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-left{opacity:0;transform:translateX(-40px);transition:all .7s ease-out}
+.fade-left.visible{opacity:1;transform:translateX(0)}
+.fade-right{opacity:0;transform:translateX(40px);transition:all .7s ease-out}
+.fade-right.visible{opacity:1;transform:translateX(0)}
+/* Footer */
+footer{background:var(--petrol);color:rgba(255,255,255,0.7);padding:60px 40px 30px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-col h4{color:var(--white);font-size:1.1rem;margin-bottom:20px;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.footer-col p{line-height:1.8;font-size:0.9rem}
+.footer-col a{display:block;padding:4px 0;font-size:0.9rem;transition:color .3s}
+.footer-col a:hover{color:var(--orange)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:25px;text-align:center;font-size:0.85rem}
+@media(max-width:1024px){
+.contact-section{grid-template-columns:1fr}
+.quick-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+.nav-links{display:none}
+.hamburger{display:flex}
+nav{padding:0 20px}
+.page-header h1{font-size:2.2rem}
+.form-row{grid-template-columns:1fr}
+.emergency-phone{font-size:2.2rem}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="emergency-banner">
+  &#128222; Аварийно обслужване: <a href="tel:0888123456">0888 123 456</a> &bull; Работим 24/7, включително празници
+</div>
+
+<nav>
+  <a href="index.html" class="logo">КЛИМА<span>ПРО</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Начало</a></li>
+    <li><a href="about.html">За нас</a></li>
+    <li><a href="services.html">Услуги</a></li>
+    <li><a href="brands.html">Марки</a></li>
+    <li><a href="contact.html" class="active">Контакти</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Начало</a>
+  <a href="about.html">За нас</a>
+  <a href="services.html">Услуги</a>
+  <a href="brands.html">Марки</a>
+  <a href="contact.html">Контакти</a>
+</div>
+
+<section class="page-header">
+  <h1 class="fade-up">Свържете се с нас</h1>
+  <p class="fade-up">Готови сме да помогнем с вашия климатичен проект</p>
+</section>
+
+<section class="emergency-section fade-up">
+  <h2>Аварийно обслужване 24/7</h2>
+  <p>При спешен проблем с климатичната ви система, обадете се веднага:</p>
+  <div class="emergency-phone"><a href="tel:0888123456">0888 123 456</a></div>
+</section>
+
+<section class="contact-section">
+  <div class="form-area fade-left">
+    <h2>Заяви безплатен оглед</h2>
+    <p class="subtitle">Попълнете формата и ние ще се свържем с вас в рамките на 2 часа в работно време.</p>
+    <form action="#" method="post" onsubmit="event.preventDefault();alert('Благодарим! Ще се свържем с вас скоро.')">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Име и фамилия</label>
+          <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" placeholder="08XX XXX XXX" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="address">Адрес на обекта</label>
+        <input type="text" id="address" name="address" placeholder="ж.к. Люлин, бл. 123, вх. А, ап. 45">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="service">Тип услуга</label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>Изберете услуга</option>
+            <option value="montaj">Монтаж на климатик</option>
+            <option value="serviz">Сервиз и ремонт</option>
+            <option value="pochistvane">Почистване и профилактика</option>
+            <option value="otoplenie">Отоплителна инсталация</option>
+            <option value="ventilacia">Вентилационна система</option>
+            <option value="termopompa">Термопомпа</option>
+            <option value="demontaj">Демонтаж / Преместване</option>
+            <option value="konsultacia">Консултация</option>
+            <option value="drugo">Друго</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="date">Предпочитана дата</label>
+          <input type="date" id="date" name="date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="message">Допълнителна информация</label>
+        <textarea id="message" name="message" placeholder="Опишете накратко какво ви е необходимо..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-orange btn-full">Изпрати заявка</button>
+    </form>
+  </div>
+
+  <div class="contact-sidebar fade-right">
+    <div class="info-card highlight">
+      <h4><span class="icon">&#128222;</span> Телефон</h4>
+      <p>Основен: <a href="tel:0888123456">0888 123 456</a></p>
+      <p>Офис: <a href="tel:028881234">02 888 1234</a></p>
+      <p style="margin-top:10px;font-size:0.85rem;">Аварийна линия работи 24 часа, 7 дни в седмицата, включително в празничните дни.</p>
+    </div>
+
+    <div class="info-card">
+      <h4><span class="icon">&#128231;</span> Електронна поща</h4>
+      <p><a href="mailto:info@klimapro.bg">info@klimapro.bg</a></p>
+      <p><a href="mailto:service@klimapro.bg">service@klimapro.bg</a></p>
+    </div>
+
+    <div class="info-card">
+      <h4><span class="icon">&#128205;</span> Адрес</h4>
+      <p>бул. Витоша 120<br>1000 София, България</p>
+      <p style="margin-top:8px;font-size:0.85rem;color:#888;">Шоурум с работно време по-долу</p>
+    </div>
+
+    <div class="info-card">
+      <h4><span class="icon">&#128339;</span> Работно време</h4>
+      <table class="hours-table">
+        <tr><td>Понеделник - Петък</td><td>08:00 - 18:00</td></tr>
+        <tr><td>Събота</td><td>09:00 - 14:00</td></tr>
+        <tr><td>Неделя</td><td>Затворено</td></tr>
+        <tr><td style="color:var(--orange);font-weight:600;">Аварийни повиквания</td><td style="color:var(--orange)">24/7</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="map-section fade-up">
+  <div class="section-title">
+    <h2>Къде се намираме</h2>
+    <div class="bar"></div>
+  </div>
+  <div class="map-placeholder">
+    <div class="map-inner">
+      <span class="pin">&#128205;</span>
+      <h3>КлимаПро Сервиз</h3>
+      <p>бул. Витоша 120, 1000 София</p>
+      <p style="margin-top:10px;font-size:0.85rem;color:#888;">Обслужваме София и региона в радиус до 50 км</p>
+    </div>
+  </div>
+</section>
+
+<section class="quick-contact">
+  <div class="quick-grid">
+    <div class="quick-item fade-up">
+      <span class="quick-icon">&#128222;</span>
+      <h4>Обадете ни се</h4>
+      <p>Говорете с наш специалист</p>
+      <a href="tel:0888123456">0888 123 456</a>
+    </div>
+    <div class="quick-item fade-up">
+      <span class="quick-icon">&#128231;</span>
+      <h4>Пишете ни</h4>
+      <p>Отговаряме в рамките на 2 часа</p>
+      <a href="mailto:info@klimapro.bg">info@klimapro.bg</a>
+    </div>
+    <div class="quick-item fade-up">
+      <span class="quick-icon">&#128205;</span>
+      <h4>Посетете ни</h4>
+      <p>Шоурум в центъра на София</p>
+      <a href="#">бул. Витоша 120</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>КлимаПро Сервиз</h4>
+      <p>Вашият надежден партньор за климатични решения в София и региона. Над 15 години опит в монтажа и сервиза на климатични системи от водещи световни марки.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <a href="index.html">Начало</a>
+      <a href="about.html">За нас</a>
+      <a href="services.html">Услуги</a>
+      <a href="brands.html">Марки</a>
+      <a href="contact.html">Контакти</a>
+    </div>
+    <div class="footer-col">
+      <h4>Работно време</h4>
+      <p>Понеделник - Петък<br>08:00 - 18:00</p>
+      <p style="margin-top:10px">Събота<br>09:00 - 14:00</p>
+      <p style="margin-top:10px">Неделя<br>Само аварийни</p>
+    </div>
+    <div class="footer-col">
+      <h4>Контакти</h4>
+      <p>&#128222; 0888 123 456</p>
+      <p>&#128231; info@klimapro.bg</p>
+      <p>&#128205; бул. Витоша 120,<br>1000 София</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 КлимаПро Сервиз. Всички права запазени.
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  const m=document.getElementById('mobileMenu');
+  m.style.display=m.style.display==='block'?'none':'block';
+}
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})
+},{threshold:0.15});
+document.querySelectorAll('.fade-up,.fade-left,.fade-right').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

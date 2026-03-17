@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЕкоКлимат - Екологични Климатични Решения</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Libre+Franklin:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Libre Franklin',sans-serif;color:#333;overflow-x:hidden;background:#FAFFF7}
+h1,h2,h3,h4,h5{font-family:'Nunito',sans-serif;color:#2D5016}
+a{text-decoration:none;color:inherit}
+.nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(45,80,22,.95);backdrop-filter:blur(8px);padding:0 5%}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;height:70px}
+.nav-logo{font-family:'Nunito',sans-serif;font-size:1.5rem;font-weight:800;color:#E8F5E9;display:flex;align-items:center;gap:8px}
+.nav-logo svg{width:30px;height:30px}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:#E8F5E9;font-size:.95rem;font-weight:500;transition:color .3s;position:relative}
+.nav-links a:hover{color:#A5D6A7}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;width:100%;height:2px;background:#A5D6A7;border-radius:2px}
+.nav-phone{color:#E8F5E9;font-weight:600;background:rgba(255,255,255,.15);padding:8px 16px;border-radius:20px;font-size:.85rem}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+.hamburger span{width:25px;height:2px;background:#E8F5E9;transition:.3s}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;width:100%;background:rgba(45,80,22,.98);padding:20px;flex-direction:column;gap:15px;z-index:999}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:#E8F5E9;font-size:1.1rem;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(135deg,#2D5016 0%,#3A6B1E 40%,#4A7C2E 100%);padding:100px 5% 60px;overflow:hidden}
+.hero-blob{position:absolute;border-radius:50% 40% 60% 50%;opacity:.12;background:#E8F5E9}
+.hero-blob-1{width:500px;height:500px;top:-100px;right:-100px}
+.hero-blob-2{width:350px;height:350px;bottom:-50px;left:-80px}
+.hero-blob-3{width:200px;height:200px;top:30%;left:15%;border-radius:40% 60% 50% 50%}
+.leaf-svg{position:absolute;opacity:.08}
+.leaf-svg-1{top:10%;right:10%;transform:rotate(25deg)}
+.leaf-svg-2{bottom:15%;left:5%;transform:rotate(-15deg)}
+.hero-content{max-width:700px;text-align:center;position:relative;z-index:2}
+.hero-content h1{font-size:3.2rem;color:#fff;font-weight:800;line-height:1.2;margin-bottom:20px}
+.hero-content h1 span{color:#A5D6A7}
+.hero-content p{color:rgba(255,255,255,.85);font-size:1.15rem;line-height:1.7;margin-bottom:35px}
+.btn-primary{display:inline-block;padding:14px 36px;background:#E8F5E9;color:#2D5016;font-weight:700;font-family:'Nunito',sans-serif;border-radius:50px;font-size:1rem;transition:all .3s;border:none;cursor:pointer}
+.btn-primary:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,.2)}
+.btn-secondary{display:inline-block;padding:14px 36px;background:transparent;color:#E8F5E9;font-weight:600;border:2px solid #E8F5E9;border-radius:50px;font-size:1rem;transition:all .3s;margin-left:15px}
+.btn-secondary:hover{background:rgba(232,245,233,.15)}
+.section{padding:80px 5%}
+.section-title{text-align:center;font-size:2.2rem;margin-bottom:15px}
+.section-sub{text-align:center;color:#666;font-size:1.05rem;max-width:600px;margin:0 auto 50px}
+.co2-section{background:linear-gradient(to bottom,#E8F5E9,#FAFFF7);position:relative}
+.co2-counter{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-bottom:50px}
+.co2-card{text-align:center;background:#fff;padding:35px 30px;border-radius:20px;box-shadow:0 4px 20px rgba(45,80,22,.1);min-width:200px;border:2px solid #E8F5E9;transition:transform .3s}
+.co2-card:hover{transform:translateY(-5px)}
+.co2-num{font-family:'Nunito',sans-serif;font-size:2.8rem;font-weight:800;color:#2D5016}
+.co2-label{color:#795548;font-weight:500;margin-top:8px}
+.co2-icon{font-size:2rem;margin-bottom:10px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;max-width:1100px;margin:0 auto}
+.stat-card{background:#fff;border-radius:20px;padding:30px;text-align:center;box-shadow:0 4px 15px rgba(45,80,22,.08);border-left:4px solid #2D5016;transition:all .3s}
+.stat-card:hover{box-shadow:0 8px 30px rgba(45,80,22,.15)}
+.stat-card h3{color:#2D5016;margin:12px 0 8px;font-size:1.2rem}
+.stat-card p{color:#666;font-size:.9rem;line-height:1.5}
+.services-preview{background:#fff}
+.serv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;max-width:1100px;margin:0 auto}
+.serv-item{background:linear-gradient(135deg,#E8F5E9,#fff);padding:30px;border-radius:20px;text-align:center;transition:all .3s;border:1px solid #E8F5E9}
+.serv-item:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(45,80,22,.12)}
+.serv-item h3{margin:15px 0 10px;font-size:1.1rem}
+.serv-item p{color:#666;font-size:.9rem;line-height:1.5}
+.serv-icon{width:60px;height:60px;background:#2D5016;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.serv-icon svg{width:28px;height:28px;fill:#E8F5E9}
+.compare-section{background:linear-gradient(135deg,#2D5016,#3A6B1E);padding:80px 5%;color:#fff}
+.compare-section .section-title{color:#E8F5E9}
+.compare-section .section-sub{color:rgba(255,255,255,.7)}
+.compare-table{max-width:800px;margin:0 auto;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.1);backdrop-filter:blur(5px)}
+.compare-table table{width:100%;border-collapse:collapse}
+.compare-table th{padding:16px 20px;text-align:left;font-family:'Nunito',sans-serif;font-weight:700;background:rgba(255,255,255,.15);color:#E8F5E9;font-size:.95rem}
+.compare-table td{padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.85);font-size:.9rem}
+.compare-table tr:last-child td{border-bottom:none}
+.check{color:#A5D6A7;font-weight:700}
+.cross{color:#EF9A9A}
+.cta-section{text-align:center;padding:80px 5%;background:linear-gradient(to bottom,#FAFFF7,#E8F5E9)}
+.cta-section h2{color:#2D5016;font-size:2rem;margin-bottom:15px}
+.cta-section p{color:#666;max-width:500px;margin:0 auto 30px;line-height:1.7}
+footer{background:#1A3409;color:rgba(255,255,255,.7);padding:50px 5% 25px}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:35px}
+.footer-col h4{color:#A5D6A7;font-family:'Nunito',sans-serif;font-size:1.1rem;margin-bottom:15px}
+.footer-col p,.footer-col a{font-size:.9rem;line-height:1.8;display:block;color:rgba(255,255,255,.6);transition:color .3s}
+.footer-col a:hover{color:#A5D6A7}
+.footer-eco{text-align:center;margin-top:40px;padding-top:25px;border-top:1px solid rgba(255,255,255,.1);font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.footer-eco svg{width:18px;height:18px;fill:#A5D6A7}
+.fade-in{opacity:0;transform:translateY(30px);transition:all .7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){
+.nav-links,.nav-phone{display:none}
+.hamburger{display:flex}
+.hero-content h1{font-size:2.2rem}
+.btn-secondary{margin:15px 0 0;display:inline-block}
+.co2-counter{gap:20px}
+.compare-table{font-size:.85rem}
+.compare-table th,.compare-table td{padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+<div class="nav-inner">
+<a href="index.html" class="nav-logo">
+<svg viewBox="0 0 40 40"><path d="M20 4C12 4 6 14 6 22c0 6 4 10 8 12 1-3 3-8 6-12 3 4 5 9 6 12 4-2 8-6 8-12C34 14 28 4 20 4z" fill="#A5D6A7"/><path d="M20 16v16M16 22h8" stroke="#2D5016" stroke-width="2" fill="none"/></svg>
+ЕкоКлимат
+</a>
+<div class="nav-links">
+<a href="index.html" class="active">Начало</a>
+<a href="about.html">За нас</a>
+<a href="services.html">Услуги</a>
+<a href="brands.html">Марки</a>
+<a href="contact.html">Контакти</a>
+</div>
+<a href="tel:0877789012" class="nav-phone">0877 789 012</a>
+<div class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+<span></span><span></span><span></span>
+</div>
+</div>
+</nav>
+<div class="mobile-menu">
+<a href="index.html">Начало</a>
+<a href="about.html">За нас</a>
+<a href="services.html">Услуги</a>
+<a href="brands.html">Марки</a>
+<a href="contact.html">Контакти</a>
+<a href="tel:0877789012">0877 789 012</a>
+</div>
+
+<section class="hero">
+<div class="hero-blob hero-blob-1"></div>
+<div class="hero-blob hero-blob-2"></div>
+<div class="hero-blob hero-blob-3"></div>
+<svg class="leaf-svg leaf-svg-1" width="120" height="120" viewBox="0 0 120 120"><path d="M60 10C30 10 10 40 10 70c0 20 15 35 30 40 3-12 10-28 20-40 10 12 17 28 20 40 15-5 30-20 30-40C110 40 90 10 60 10z" fill="#E8F5E9"/></svg>
+<svg class="leaf-svg leaf-svg-2" width="90" height="90" viewBox="0 0 120 120"><path d="M60 10C30 10 10 40 10 70c0 20 15 35 30 40 3-12 10-28 20-40 10 12 17 28 20 40 15-5 30-20 30-40C110 40 90 10 60 10z" fill="#E8F5E9"/></svg>
+<div class="hero-content">
+<h1>Зелени Решения за <span>Вашия Комфорт</span></h1>
+<p>ЕкоКлимат предлага енергийно ефективни климатични системи, термопомпи и вентилация. Грижим се за вашия дом и за планетата.</p>
+<a href="contact.html" class="btn-primary">Безплатна Консултация</a>
+<a href="services.html" class="btn-secondary">Нашите Услуги</a>
+</div>
+</section>
+
+<section class="section co2-section">
+<h2 class="section-title fade-in">Нашият Екологичен Принос</h2>
+<p class="section-sub fade-in">Заедно с нашите клиенти спестяваме енергия и намаляваме въглеродните емисии</p>
+<div class="co2-counter fade-in">
+<div class="co2-card">
+<div class="co2-icon">🌿</div>
+<div class="co2-num" data-target="1250">0</div>
+<div class="co2-label">Тона CO2 спестени</div>
+</div>
+<div class="co2-card">
+<div class="co2-icon">🏠</div>
+<div class="co2-num" data-target="3400">0</div>
+<div class="co2-label">Зелени домове</div>
+</div>
+<div class="co2-card">
+<div class="co2-icon">⚡</div>
+<div class="co2-num" data-target="45">0</div>
+<div class="co2-label">% Средна икономия</div>
+</div>
+</div>
+<div class="stats-grid">
+<div class="stat-card fade-in">
+<div style="font-size:2rem">🌱</div>
+<h3>Устойчиво Развитие</h3>
+<p>Използваме само R32 хладилен агент с нисък потенциал за глобално затопляне</p>
+</div>
+<div class="stat-card fade-in">
+<div style="font-size:2rem">🔋</div>
+<h3>Енергиен Клас A+++</h3>
+<p>Монтираме само уреди с най-висок енергиен клас за максимална ефективност</p>
+</div>
+<div class="stat-card fade-in">
+<div style="font-size:2rem">🌍</div>
+<h3>Нулев Отпечатък</h3>
+<p>Целим въглеродна неутралност чрез компенсация и зелени технологии</p>
+</div>
+</div>
+</section>
+
+<section class="section services-preview">
+<h2 class="section-title fade-in">Нашите Услуги</h2>
+<p class="section-sub fade-in">Комплексни екологични решения за отопление, охлаждане и вентилация</p>
+<div class="serv-grid">
+<div class="serv-item fade-in">
+<div class="serv-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg></div>
+<h3>Монтаж</h3>
+<p>Професионален монтаж на климатици и термопомпи с минимално въздействие върху околната среда</p>
+</div>
+<div class="serv-item fade-in">
+<div class="serv-icon"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></div>
+<h3>Сервиз</h3>
+<p>Редовна поддръжка за оптимална ефективност и дълъг живот на вашата система</p>
+</div>
+<div class="serv-item fade-in">
+<div class="serv-icon"><svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm0 2.84L18 12h-1v8h-2v-6H9v6H7v-8H6l6-6.16z"/></svg></div>
+<h3>Отопление</h3>
+<p>Ефективни отоплителни системи с термопомпи - до 70% по-евтино от газ</p>
+</div>
+<div class="serv-item fade-in">
+<div class="serv-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93z"/></svg></div>
+<h3>Термопомпи</h3>
+<p>Най-екологичното решение за отопление и охлаждане от възобновяем източник</p>
+</div>
+</div>
+</section>
+
+<section class="compare-section">
+<h2 class="section-title fade-in">Термопомпа vs Климатик</h2>
+<p class="section-sub fade-in">Защо термопомпата е по-добрият избор за вашия дом и за планетата</p>
+<div class="compare-table fade-in">
+<table>
+<tr><th>Критерий</th><th>Термопомпа</th><th>Обикновен Климатик</th></tr>
+<tr><td>Енергийна ефективност</td><td class="check">COP до 5.0 (A+++)</td><td class="cross">COP до 3.5 (A+)</td></tr>
+<tr><td>Годишна икономия</td><td class="check">До 70% спрямо газ</td><td class="cross">До 30% спрямо газ</td></tr>
+<tr><td>CO2 емисии</td><td class="check">Минимални</td><td class="cross">Средни</td></tr>
+<tr><td>Отопление при -25°C</td><td class="check">Да, ефективно</td><td class="cross">Неефективно</td></tr>
+<tr><td>Топла вода</td><td class="check">Включено</td><td class="cross">Не</td></tr>
+<tr><td>Хладилен агент</td><td class="check">R32 / R290 (еко)</td><td class="cross">R32 / R410A</td></tr>
+<tr><td>Възвръщаемост</td><td class="check">3-5 години</td><td class="cross">5-8 години</td></tr>
+</table>
+</div>
+</section>
+
+<section class="cta-section">
+<h2 class="fade-in">Готови за Зелена Промяна?</h2>
+<p class="fade-in">Заявете безплатен енергиен одит на вашия дом. Нашите експерти ще ви предложат най-доброто еко решение.</p>
+<a href="contact.html" class="btn-primary fade-in" style="background:#2D5016;color:#E8F5E9">Безплатен Енергиен Одит</a>
+</section>
+
+<footer>
+<div class="footer-inner">
+<div class="footer-col">
+<h4>ЕкоКлимат</h4>
+<p>Вашият партньор за зелени климатични решения. Грижим се за комфорта ви и за бъдещето на планетата.</p>
+</div>
+<div class="footer-col">
+<h4>Навигация</h4>
+<a href="index.html">Начало</a>
+<a href="about.html">За нас</a>
+<a href="services.html">Услуги</a>
+<a href="brands.html">Марки</a>
+<a href="contact.html">Контакти</a>
+</div>
+<div class="footer-col">
+<h4>Контакти</h4>
+<p>бул. Витоша 120, София</p>
+<p>0877 789 012</p>
+<p>info@ekoklimat.bg</p>
+</div>
+<div class="footer-col">
+<h4>Еко Ангажимент</h4>
+<p>Всеки монтаж = 1 засадено дърво. Партньори на Зелени Балкани. Използваме 100% зелена енергия в офиса.</p>
+</div>
+</div>
+<div class="footer-eco">
+<svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.71c.79.47 1.76.71 2.84.71 2.79 0 5.5-1.58 7.39-4.32C19.56 11.85 20.33 7 17 8z"/></svg>
+&copy; 2026 ЕкоКлимат. Зелени решения за устойчиво бъдеще.
+</div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+function animateCounter(el,target){let current=0;const step=target/60;const timer=setInterval(()=>{current+=step;if(current>=target){current=target;clearInterval(timer)}el.textContent=Math.floor(current).toLocaleString()},30)}
+const counterObserver=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const target=parseInt(e.target.dataset.target);animateCounter(e.target,target);counterObserver.unobserve(e.target)}})},{threshold:0.5});
+document.querySelectorAll('.co2-num').forEach(el=>counterObserver.observe(el));
+</script>
+</body>
+</html>

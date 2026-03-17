@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Марки - СмартКлима</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Rubik',sans-serif;color:#333;background:#E8EAF6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Exo 2',sans-serif;color:#1A237E}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+nav{background:#1A237E;padding:0 20px;position:fixed;width:100%;top:0;z-index:1000;box-shadow:0 2px 20px rgba(26,35,126,.3)}
+nav .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+nav .logo{font-family:'Exo 2',sans-serif;color:#fff;font-size:1.5rem;font-weight:700}
+nav .logo span{color:#7C4DFF}
+nav ul{list-style:none;display:flex;gap:30px}
+nav ul a{color:#E8EAF6;font-size:.95rem;transition:color .3s}
+nav ul a:hover{color:#7C4DFF}
+.nav-phone{color:#7C4DFF;font-weight:600;font-size:.9rem}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.hamburger span{width:25px;height:3px;background:#fff;border-radius:2px}
+.page-header{background:linear-gradient(135deg,#1A237E 0%,#7C4DFF 100%);padding:150px 0 80px;text-align:center}
+.page-header h1{color:#fff;font-size:2.8rem;margin-bottom:15px}
+.page-header p{color:#E8EAF6;font-size:1.1rem;max-width:600px;margin:0 auto}
+/* BRANDS */
+.brands-section{padding:100px 0}
+.section-title{text-align:center;font-size:2.2rem;margin-bottom:15px}
+.section-subtitle{text-align:center;color:#666;margin-bottom:60px;font-size:1.05rem}
+.brand-card{background:#fff;border-radius:20px;padding:40px;margin-bottom:40px;display:grid;grid-template-columns:250px 1fr;gap:40px;align-items:center;transition:transform .3s,box-shadow .3s;opacity:0;transform:translateY(30px)}
+.brand-card.visible{opacity:1;transform:translateY(0);transition:opacity .6s,transform .6s}
+.brand-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(26,35,126,.1)}
+.brand-logo-area{text-align:center;padding:30px;background:linear-gradient(135deg,#E8EAF6,#fff);border-radius:15px}
+.brand-logo-area h2{font-size:1.8rem;margin-bottom:8px}
+.brand-logo-area p{color:#7C4DFF;font-size:.85rem;font-weight:500}
+.brand-details h3{font-size:1.3rem;margin-bottom:12px}
+.brand-details p{color:#666;line-height:1.7;margin-bottom:15px}
+.smart-caps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+.smart-cap{background:linear-gradient(135deg,rgba(26,35,126,.05),rgba(124,77,255,.1));border:1px solid rgba(124,77,255,.2);color:#1A237E;padding:6px 14px;border-radius:20px;font-size:.8rem;font-weight:500}
+.app-compat{display:flex;gap:15px;align-items:center;margin-top:10px}
+.app-badge{display:flex;align-items:center;gap:6px;background:#E8EAF6;padding:8px 15px;border-radius:10px;font-size:.82rem;color:#1A237E}
+.app-badge svg{width:18px;height:18px;fill:#7C4DFF}
+/* COMPARISON */
+.comparison{padding:80px 0;background:#fff}
+.comp-table{width:100%;border-collapse:collapse;margin-top:40px;border-radius:15px;overflow:hidden}
+.comp-table th{background:linear-gradient(135deg,#1A237E,#7C4DFF);color:#fff;padding:15px 20px;text-align:left;font-family:'Exo 2',sans-serif;font-weight:600;font-size:.9rem}
+.comp-table td{padding:14px 20px;border-bottom:1px solid #E8EAF6;font-size:.88rem;color:#555}
+.comp-table tr:hover td{background:rgba(124,77,255,.04)}
+.check{color:#7C4DFF;font-weight:700;font-size:1.1rem}
+.comp-table tr:last-child td{border-bottom:none}
+/* IOT */
+.iot-section{padding:100px 0}
+.iot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.iot-card{background:#fff;border-radius:20px;padding:35px 25px;text-align:center;border-top:4px solid #7C4DFF;opacity:0;transform:translateY(30px)}
+.iot-card.visible{opacity:1;transform:translateY(0);transition:opacity .6s,transform .6s}
+.iot-icon{width:70px;height:70px;background:linear-gradient(135deg,#1A237E,#7C4DFF);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.iot-icon svg{width:35px;height:35px;fill:#fff}
+.iot-card h3{margin-bottom:10px;font-size:1.05rem}
+.iot-card p{color:#666;font-size:.88rem;line-height:1.6}
+/* CTA */
+.cta{padding:80px 0;background:linear-gradient(135deg,#1A237E,#7C4DFF);text-align:center}
+.cta h2{color:#fff;font-size:2.2rem;margin-bottom:15px}
+.cta p{color:#E8EAF6;margin-bottom:30px;font-size:1.05rem}
+.hero-btn{display:inline-block;padding:15px 40px;background:#fff;color:#1A237E;border-radius:50px;font-weight:600;transition:transform .3s,box-shadow .3s}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+/* FOOTER */
+footer{background:#0D1147;padding:60px 0 30px;color:#E8EAF6}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer h4{color:#7C4DFF;font-family:'Exo 2',sans-serif;margin-bottom:15px}
+footer p,footer a{color:#9FA8DA;font-size:.9rem;line-height:1.8}
+footer a:hover{color:#7C4DFF}
+.footer-bottom{border-top:1px solid rgba(124,77,255,.2);padding-top:20px;text-align:center;color:#9FA8DA;font-size:.85rem}
+@media(max-width:768px){
+  .hamburger{display:flex}
+  nav ul{display:none;position:absolute;top:70px;left:0;width:100%;background:#1A237E;flex-direction:column;padding:20px;gap:15px}
+  nav ul.active{display:flex}
+  .brand-card{grid-template-columns:1fr}
+  .iot-grid,.footer-grid{grid-template-columns:1fr}
+  .page-header h1{font-size:2rem}
+  .comp-table{font-size:.75rem}
+  .comp-table th,.comp-table td{padding:10px 8px}
+  .nav-phone{display:none}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Смарт<span>Клима</span></a>
+    <ul id="navMenu">
+      <li><a href="index.html">Начало</a></li>
+      <li><a href="about.html">За нас</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="brands.html">Марки</a></li>
+      <li><a href="contact.html">Контакти</a></li>
+    </ul>
+    <span class="nav-phone">0898 555 777</span>
+    <button class="hamburger" onclick="document.getElementById('navMenu').classList.toggle('active')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="page-header">
+  <h1>Партньорски Марки</h1>
+  <p>Работим с водещите световни производители на умни климатични системи</p>
+</section>
+
+<section class="brands-section">
+  <div class="container">
+    <h2 class="section-title">Нашите Марки</h2>
+    <p class="section-subtitle">Всяка марка с пълна WiFi и Smart Home интеграция</p>
+
+    <div class="brand-card">
+      <div class="brand-logo-area"><h2>Daikin</h2><p>Японско Качество</p></div>
+      <div class="brand-details">
+        <h3>Daikin - Лидер в Умните Климатични Системи</h3>
+        <p>Daikin предлага пълна гама от WiFi-управляеми климатици с вграден адаптер за безжична връзка. Платформата Daikin Onecta осигурява интуитивно управление от смартфон с поддръжка на зонов контрол и енергиен мониторинг.</p>
+        <div class="smart-caps">
+          <span class="smart-cap">WiFi вграден</span><span class="smart-cap">Daikin Onecta App</span><span class="smart-cap">Alexa</span><span class="smart-cap">Google Home</span><span class="smart-cap">IFTTT</span>
+        </div>
+        <div class="app-compat">
+          <div class="app-badge"><svg viewBox="0 0 24 24"><path d="M17.5 12a5.5 5.5 0 11-11 0 5.5 5.5 0 0111 0z"/></svg> iOS App</div>
+          <div class="app-badge"><svg viewBox="0 0 24 24"><path d="M6 18c0 .6.4 1 1 1h1v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5V19h2v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5V19h1c.6 0 1-.4 1-1V8H6v10z"/></svg> Android App</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-card">
+      <div class="brand-logo-area"><h2>Mitsubishi</h2><p>Иновативни Решения</p></div>
+      <div class="brand-details">
+        <h3>Mitsubishi Electric - Интелигентен Комфорт</h3>
+        <p>MELCloud платформата на Mitsubishi Electric позволява управление на до 50 устройства от една точка. Поддържа сложни графици, геолокация и интеграция с водещите умни домашни екосистеми.</p>
+        <div class="smart-caps">
+          <span class="smart-cap">MELCloud</span><span class="smart-cap">WiFi адаптер</span><span class="smart-cap">Alexa</span><span class="smart-cap">Google Home</span><span class="smart-cap">Геолокация</span>
+        </div>
+        <div class="app-compat">
+          <div class="app-badge"><svg viewBox="0 0 24 24"><path d="M17.5 12a5.5 5.5 0 11-11 0 5.5 5.5 0 0111 0z"/></svg> iOS App</div>
+          <div class="app-badge"><svg viewBox="0 0 24 24"><path d="M6 18c0 .6.4 1 1 1h1v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5V19h2v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5V19h1c.6 0 1-.4 1-1V8H6v10z"/></svg> Android App</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-card">
+      <div class="brand-logo-area"><h2>Toshiba</h2><p>Технологично Съвършенство</p></div>
+      <div class="brand-details">
+        <h3>Toshiba - Smart Климат с AI</h3>
+        <p>Toshiba Home AC Control приложението предлага AI-базирано управление с автоматична оптимизация на консумацията. Функцията Smart Diagnosis открива проблеми и предлага решения дистанционно.</p>
+        <div class="smart-caps">
+          <span class="smart-cap">Home AC Control</span><span class="smart-cap">AI оптимизация</span><span class="smart-cap">Smart Diagnosis</span><span class="smart-cap">Alexa</span><span class="smart-cap">Google Home</span>
+        </div>
+        <div class="app-compat">
+          <div class="app-badge"><svg viewBox="0 0 24 24"><path d="M17.5 12a5.5 5.5 0 11-11 0 5.5 5.5 0 0111 0z"/></svg> iOS App</div>
+          <div class="app-badge"><svg viewBox="0 0 24 24"><path d="M6 18c0 .6.4 1 1 1h1v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5V19h2v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5V19h1c.6 0 1-.4 1-1V8H6v10z"/></svg> Android App</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-card">
+      <div class="brand-logo-area"><h2>Fujitsu</h2><p>Надеждност и Прецизност</p></div>
+      <div class="brand-details">
+        <h3>Fujitsu - FGLair Smart Управление</h3>
+        <p>FGLair платформата на Fujitsu осигурява интуитивен контрол с поддръжка на множество устройства. Вградените сензори за човешко присъствие автоматично регулират работата на климатика.</p>
+        <div class="smart-caps">
+          <span class="smart-cap">FGLair App</span><span class="smart-cap">Сензор за присъствие</span><span class="smart-cap">Alexa</span><span class="smart-cap">Google Home</span><span class="smart-cap">Таймери</span>
+        </div>
+        <div class="app-compat">
+          <div class="app-badge"><svg viewBox="0 0 24 24"><path d="M17.5 12a5.5 5.5 0 11-11 0 5.5 5.5 0 0111 0z"/></svg> iOS App</div>
+          <div class="app-badge"><svg viewBox="0 0 24 24"><path d="M6 18c0 .6.4 1 1 1h1v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5V19h2v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5V19h1c.6 0 1-.4 1-1V8H6v10z"/></svg> Android App</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-card">
+      <div class="brand-logo-area"><h2>Midea</h2><p>Достъпни Иновации</p></div>
+      <div class="brand-details">
+        <h3>Midea - Умен Климат за Всеки</h3>
+        <p>Midea Air приложението предлага пълен WiFi контрол на достъпна цена. Поддържа гласови команди, седмични графици и мониторинг на филтрите с напомняне за поддръжка.</p>
+        <div class="smart-caps">
+          <span class="smart-cap">Midea Air App</span><span class="smart-cap">WiFi вграден</span><span class="smart-cap">Alexa</span><span class="smart-cap">Google Home</span><span class="smart-cap">Филтър мониторинг</span>
+        </div>
+        <div class="app-compat">
+          <div class="app-badge"><svg viewBox="0 0 24 24"><path d="M17.5 12a5.5 5.5 0 11-11 0 5.5 5.5 0 0111 0z"/></svg> iOS App</div>
+          <div class="app-badge"><svg viewBox="0 0 24 24"><path d="M6 18c0 .6.4 1 1 1h1v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5V19h2v3.5c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5V19h1c.6 0 1-.4 1-1V8H6v10z"/></svg> Android App</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="comparison">
+  <div class="container">
+    <h2 class="section-title">Сравнение на Smart Функции</h2>
+    <p class="section-subtitle">Подробен преглед на умните възможности на всяка марка</p>
+    <table class="comp-table">
+      <tr><th>Функция</th><th>Daikin</th><th>Mitsubishi</th><th>Toshiba</th><th>Fujitsu</th><th>Midea</th></tr>
+      <tr><td>WiFi вграден</td><td class="check">&#10003;</td><td>Опция</td><td class="check">&#10003;</td><td>Опция</td><td class="check">&#10003;</td></tr>
+      <tr><td>Amazon Alexa</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+      <tr><td>Google Home</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+      <tr><td>Apple HomeKit</td><td class="check">&#10003;</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+      <tr><td>Геолокация</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td>-</td><td>-</td><td>-</td></tr>
+      <tr><td>AI Оптимизация</td><td class="check">&#10003;</td><td>-</td><td class="check">&#10003;</td><td>-</td><td>-</td></tr>
+      <tr><td>Енергиен мониторинг</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+      <tr><td>Smart Diagnosis</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td>-</td><td>-</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="iot-section">
+  <div class="container">
+    <h2 class="section-title">IoT Интеграция</h2>
+    <p class="section-subtitle">Свързваме вашите климатици с целия умен дом</p>
+    <div class="iot-grid">
+      <div class="iot-card">
+        <div class="iot-icon"><svg viewBox="0 0 24 24"><path d="M1 9l2 2a12.7 12.7 0 0118 0l2-2A15.4 15.4 0 001 9zm4 4l2 2a8.5 8.5 0 0110 0l2-2a11.2 11.2 0 00-14 0zm4 4l3 3 3-3a4.2 4.2 0 00-6 0z"/></svg></div>
+        <h3>Zigbee и Z-Wave</h3>
+        <p>Поддържаме протоколи Zigbee и Z-Wave за интеграция с хиляди умни устройства от различни производители за единна екосистема.</p>
+      </div>
+      <div class="iot-card">
+        <div class="iot-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 00-2 2v12a2 2 0 002 2h4l4 4 4-4h4a2 2 0 002-2V4a2 2 0 00-2-2z"/></svg></div>
+        <h3>MQTT и API</h3>
+        <p>Отворени API интерфейси и MQTT протокол за интеграция с Home Assistant, OpenHAB и други платформи за домашна автоматизация.</p>
+      </div>
+      <div class="iot-card">
+        <div class="iot-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4z"/></svg></div>
+        <h3>Облачна Сигурност</h3>
+        <p>Криптирана комуникация между устройствата и облака с двуфакторна автентикация за максимална защита на вашите данни.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Кой климатик е правилният за вас?</h2>
+    <p>Нашите Smart консултанти ще ви помогнат да изберете перфектното решение</p>
+    <a href="contact.html" class="hero-btn">Безплатна Консултация</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><h4>СмартКлима</h4><p>Водещ доставчик на интелигентни климатични решения за умния дом. Иновации, комфорт и енергийна ефективност от 2009 година.</p></div>
+      <div><h4>Навигация</h4><p><a href="index.html">Начало</a></p><p><a href="about.html">За нас</a></p><p><a href="services.html">Услуги</a></p><p><a href="brands.html">Марки</a></p><p><a href="contact.html">Контакти</a></p></div>
+      <div><h4>Услуги</h4><p>Smart Монтаж</p><p>WiFi Интеграция</p><p>Автоматизация</p><p>Дистанционен Сервиз</p></div>
+      <div><h4>Контакти</h4><p>0898 555 777</p><p>info@smartklima.bg</p><p>бул. Технологичен 42</p><p>София 1000</p></div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 СмартКлима. Всички права запазени. Умен Дом Климат.</div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.brand-card, .iot-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

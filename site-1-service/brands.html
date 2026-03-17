@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Марки - КлимаПро Сервиз</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--petrol:#1B2838;--white:#FFFFFF;--orange:#FF6B35;--orange-dark:#e55a28;--gray:#f4f6f8;--text:#333}
+body{font-family:'Barlow',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+h1,h2,h3,h4{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.emergency-banner{background:#c0392b;color:var(--white);text-align:center;padding:10px 20px;font-weight:600;font-size:0.95rem;position:sticky;top:0;z-index:1001}
+.emergency-banner a{color:var(--white);text-decoration:underline}
+nav{background:var(--petrol);padding:0 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:40px;z-index:1000;height:70px}
+.logo{font-family:'Barlow Condensed',sans-serif;color:var(--white);font-size:1.6rem;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{color:var(--white);font-weight:500;font-size:0.95rem;padding:8px 0;position:relative;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--orange);transition:width .3s}
+.nav-links a:hover{color:var(--orange)}
+.nav-links a:hover::after{width:100%}
+.nav-links a.active{color:var(--orange)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:10px}
+.hamburger span{width:28px;height:3px;background:var(--white);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:110px;left:0;right:0;background:var(--petrol);padding:20px;z-index:999}
+.mobile-menu a{display:block;color:var(--white);padding:12px 20px;font-size:1.1rem;border-bottom:1px solid rgba(255,255,255,0.1)}
+.mobile-menu a:hover{color:var(--orange)}
+/* Page Header */
+.page-header{background:linear-gradient(135deg,var(--petrol) 0%,#0f1c2a 100%);padding:80px 40px;text-align:center;position:relative;overflow:hidden}
+.page-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--orange)}
+.page-header h1{color:var(--white);font-size:3rem;margin-bottom:10px}
+.page-header p{color:rgba(255,255,255,0.7);font-size:1.1rem}
+/* Intro */
+.brands-intro{max-width:900px;margin:0 auto;padding:60px 40px;text-align:center}
+.brands-intro h2{font-size:2rem;color:var(--petrol);margin-bottom:15px}
+.brands-intro p{color:#666;line-height:1.8;font-size:1.05rem}
+/* Brand Cards */
+.brands-section{max-width:1200px;margin:0 auto;padding:0 40px 80px}
+.brands-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.brand-card{background:var(--white);border:2px solid #e8ecf0;border-radius:12px;overflow:hidden;transition:all .4s;position:relative}
+.brand-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(27,40,56,0.15);border-color:var(--orange)}
+.brand-logo{height:160px;display:flex;align-items:center;justify-content:center;background:var(--gray);transition:background .3s;position:relative;overflow:hidden}
+.brand-card:hover .brand-logo{background:var(--petrol)}
+.brand-name-display{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:800;color:var(--petrol);letter-spacing:3px;transition:color .3s;text-transform:uppercase}
+.brand-card:hover .brand-name-display{color:var(--orange)}
+.brand-badge{position:absolute;top:12px;right:12px;background:var(--orange);color:var(--white);font-size:0.7rem;font-weight:600;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:1px}
+.brand-content{padding:30px}
+.brand-content h3{color:var(--petrol);font-size:1.3rem;margin-bottom:12px}
+.brand-content p{color:#666;line-height:1.7;font-size:0.9rem;margin-bottom:20px}
+.brand-features{list-style:none;margin-bottom:20px}
+.brand-features li{padding:6px 0;padding-left:22px;position:relative;color:#555;font-size:0.88rem}
+.brand-features li::before{content:'';position:absolute;left:0;top:12px;width:10px;height:2px;background:var(--orange)}
+.brand-origin{color:var(--orange);font-weight:600;font-size:0.85rem;text-transform:uppercase;letter-spacing:1px}
+/* Premium Section */
+.premium-section{background:var(--petrol);padding:80px 40px}
+.premium-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.premium-text h2{color:var(--white);font-size:2.5rem;margin-bottom:20px}
+.premium-text h2 span{color:var(--orange)}
+.premium-text p{color:rgba(255,255,255,0.7);line-height:1.8;margin-bottom:15px;font-size:1rem}
+.premium-list{list-style:none;margin-top:25px}
+.premium-list li{color:rgba(255,255,255,0.8);padding:10px 0;padding-left:30px;position:relative;font-size:0.95rem}
+.premium-list li::before{content:'';position:absolute;left:0;top:16px;width:18px;height:18px;border-radius:50%;border:2px solid var(--orange)}
+.premium-list li::after{content:'';position:absolute;left:5px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.premium-img{border-radius:12px;overflow:hidden;height:400px}
+.premium-img img{width:100%;height:100%;object-fit:cover}
+/* Comparison Table */
+.comparison{max-width:1200px;margin:0 auto;padding:80px 40px}
+.section-title{text-align:center;margin-bottom:60px}
+.section-title h2{font-size:2.5rem;color:var(--petrol);margin-bottom:10px}
+.section-title .bar{width:60px;height:4px;background:var(--orange);margin:0 auto}
+.compare-table{width:100%;border-collapse:collapse;font-size:0.9rem}
+.compare-table thead{background:var(--petrol)}
+.compare-table th{color:var(--white);padding:15px 20px;text-align:left;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:0.95rem}
+.compare-table td{padding:14px 20px;border-bottom:1px solid #e8ecf0}
+.compare-table tr:hover{background:rgba(255,107,53,0.05)}
+.compare-table .brand-col{font-weight:600;color:var(--petrol)}
+.rating{color:var(--orange);letter-spacing:2px}
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--orange) 0%,var(--orange-dark) 100%);padding:80px 40px;text-align:center}
+.cta h2{color:var(--white);font-size:2.5rem;margin-bottom:15px}
+.cta p{color:rgba(255,255,255,0.9);font-size:1.1rem;margin-bottom:30px;max-width:600px;margin-left:auto;margin-right:auto}
+.btn{display:inline-block;padding:14px 36px;border-radius:4px;font-weight:600;font-size:1rem;transition:all .3s;cursor:pointer;border:none;font-family:'Barlow',sans-serif}
+.btn-white{background:var(--white);color:var(--petrol);font-weight:700}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+/* Animations */
+.fade-up{opacity:0;transform:translateY(40px);transition:all .7s ease-out}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-left{opacity:0;transform:translateX(-40px);transition:all .7s ease-out}
+.fade-left.visible{opacity:1;transform:translateX(0)}
+.fade-right{opacity:0;transform:translateX(40px);transition:all .7s ease-out}
+.fade-right.visible{opacity:1;transform:translateX(0)}
+/* Footer */
+footer{background:var(--petrol);color:rgba(255,255,255,0.7);padding:60px 40px 30px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-col h4{color:var(--white);font-size:1.1rem;margin-bottom:20px;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.footer-col p{line-height:1.8;font-size:0.9rem}
+.footer-col a{display:block;padding:4px 0;font-size:0.9rem;transition:color .3s}
+.footer-col a:hover{color:var(--orange)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:25px;text-align:center;font-size:0.85rem}
+@media(max-width:1024px){
+.brands-grid{grid-template-columns:repeat(2,1fr)}
+.premium-content{grid-template-columns:1fr}
+.compare-table{font-size:0.8rem}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+.nav-links{display:none}
+.hamburger{display:flex}
+nav{padding:0 20px}
+.page-header h1{font-size:2.2rem}
+.brands-grid{grid-template-columns:1fr}
+.compare-table{display:block;overflow-x:auto}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="emergency-banner">
+  &#128222; Аварийно обслужване: <a href="tel:0888123456">0888 123 456</a> &bull; Работим 24/7, включително празници
+</div>
+
+<nav>
+  <a href="index.html" class="logo">КЛИМА<span>ПРО</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Начало</a></li>
+    <li><a href="about.html">За нас</a></li>
+    <li><a href="services.html">Услуги</a></li>
+    <li><a href="brands.html" class="active">Марки</a></li>
+    <li><a href="contact.html">Контакти</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Начало</a>
+  <a href="about.html">За нас</a>
+  <a href="services.html">Услуги</a>
+  <a href="brands.html">Марки</a>
+  <a href="contact.html">Контакти</a>
+</div>
+
+<section class="page-header">
+  <h1 class="fade-up">Марки партньори</h1>
+  <p class="fade-up">Работим само с доказани световни лидери в климатизацията</p>
+</section>
+
+<div class="brands-intro fade-up">
+  <h2>Премиум марки за максимален комфорт</h2>
+  <p>КлимаПро Сервиз е оторизиран дистрибутор и сервизен партньор на водещите световни производители на климатични системи. Предлагаме пълната гама продукти с официална гаранция.</p>
+</div>
+
+<section class="brands-section">
+  <div class="brands-grid">
+    <div class="brand-card fade-up">
+      <div class="brand-logo">
+        <span class="brand-name-display">DAIKIN</span>
+        <span class="brand-badge">Топ партньор</span>
+      </div>
+      <div class="brand-content">
+        <h3>Daikin</h3>
+        <p>Японски лидер в климатичната индустрия с над 90 години опит. Иновативни технологии за максимална енергийна ефективност и комфорт.</p>
+        <ul class="brand-features">
+          <li>Инверторна технология от последно поколение</li>
+          <li>Интелигентно управление чрез мобилно приложение</li>
+          <li>Енергиен клас до A+++</li>
+          <li>Тихо функциониране от 19 dB(A)</li>
+        </ul>
+        <span class="brand-origin">Япония</span>
+      </div>
+    </div>
+
+    <div class="brand-card fade-up">
+      <div class="brand-logo">
+        <span class="brand-name-display">MITSUBISHI</span>
+        <span class="brand-badge">Премиум</span>
+      </div>
+      <div class="brand-content">
+        <h3>Mitsubishi Electric</h3>
+        <p>Световен лидер в технологиите за комфорт и климатизация. Известни със своята надеждност, тишина и дълъг експлоатационен живот.</p>
+        <ul class="brand-features">
+          <li>3D i-See сензор за интелигентно разпределение</li>
+          <li>Плазмен филтър за пречистване на въздуха</li>
+          <li>Работа при -25&deg;C външна температура</li>
+          <li>До 25 години живот на компресора</li>
+        </ul>
+        <span class="brand-origin">Япония</span>
+      </div>
+    </div>
+
+    <div class="brand-card fade-up">
+      <div class="brand-logo">
+        <span class="brand-name-display">TOSHIBA</span>
+      </div>
+      <div class="brand-content">
+        <h3>Toshiba</h3>
+        <p>Пионер в инверторните климатични системи. Toshiba предлага отлично съотношение качество-цена с доказана японска надеждност.</p>
+        <ul class="brand-features">
+          <li>Изобретатели на инверторния компресор</li>
+          <li>Самопочистваща се функция Magic Coil</li>
+          <li>UV-C стерилизация на въздуха</li>
+          <li>Компактен и елегантен дизайн</li>
+        </ul>
+        <span class="brand-origin">Япония</span>
+      </div>
+    </div>
+
+    <div class="brand-card fade-up">
+      <div class="brand-logo">
+        <span class="brand-name-display">FUJITSU</span>
+      </div>
+      <div class="brand-content">
+        <h3>Fujitsu General</h3>
+        <p>Висококачествени климатични решения с японска прецизност. Широка гама битови и промишлени системи за всякакви нужди.</p>
+        <ul class="brand-features">
+          <li>Мощна работа при екстремни температури</li>
+          <li>Human Sensor за интелигентно управление</li>
+          <li>Минимален разход на електроенергия</li>
+          <li>10 години гаранция на компресора</li>
+        </ul>
+        <span class="brand-origin">Япония</span>
+      </div>
+    </div>
+
+    <div class="brand-card fade-up">
+      <div class="brand-logo">
+        <span class="brand-name-display">MIDEA</span>
+      </div>
+      <div class="brand-content">
+        <h3>Midea</h3>
+        <p>Най-големият производител на климатици в света. Отлично качество на достъпна цена, идеален избор за бюджетни решения.</p>
+        <ul class="brand-features">
+          <li>Достъпна цена без компромис с качеството</li>
+          <li>Широка гама модели за всеки бюджет</li>
+          <li>Follow Me функция с дистанционно</li>
+          <li>Бързо охлаждане и отопление</li>
+        </ul>
+        <span class="brand-origin">Китай</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="premium-section">
+  <div class="premium-content">
+    <div class="premium-text fade-left">
+      <h2>Защо работим само с <span>премиум марки</span></h2>
+      <p>Вярваме, че качеството на климатичната система е в основата на дълготрайния комфорт. Затова избираме да работим само с марки, които отговарят на нашите високи стандарти.</p>
+      <p>Всяка марка в нашето портфолио е преминала строги тестове за надеждност, енергийна ефективност и дълъг живот.</p>
+      <ul class="premium-list">
+        <li>Оригинална производствена гаранция до 7 години</li>
+        <li>Достъп до оригинални резервни части</li>
+        <li>Редовно обучение на нашите техници от производителите</li>
+        <li>Директни доставки без посредници</li>
+        <li>Следгаранционна поддръжка за целия живот на продукта</li>
+      </ul>
+    </div>
+    <div class="premium-img fade-right">
+      <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&q=80" alt="Премиум климатична система">
+    </div>
+  </div>
+</section>
+
+<section class="comparison">
+  <div class="section-title fade-up">
+    <h2>Сравнение на марките</h2>
+    <div class="bar"></div>
+  </div>
+  <table class="compare-table fade-up">
+    <thead>
+      <tr>
+        <th>Марка</th>
+        <th>Произход</th>
+        <th>Ен. клас</th>
+        <th>Гаранция</th>
+        <th>Тишина</th>
+        <th>Рейтинг</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="brand-col">Daikin</td>
+        <td>Япония</td>
+        <td>A+++</td>
+        <td>5 години</td>
+        <td>19 dB(A)</td>
+        <td class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;</td>
+      </tr>
+      <tr>
+        <td class="brand-col">Mitsubishi Electric</td>
+        <td>Япония</td>
+        <td>A+++</td>
+        <td>5 години</td>
+        <td>20 dB(A)</td>
+        <td class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;</td>
+      </tr>
+      <tr>
+        <td class="brand-col">Toshiba</td>
+        <td>Япония</td>
+        <td>A++</td>
+        <td>3 години</td>
+        <td>22 dB(A)</td>
+        <td class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;</td>
+      </tr>
+      <tr>
+        <td class="brand-col">Fujitsu</td>
+        <td>Япония</td>
+        <td>A++</td>
+        <td>5 години</td>
+        <td>21 dB(A)</td>
+        <td class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;</td>
+      </tr>
+      <tr>
+        <td class="brand-col">Midea</td>
+        <td>Китай</td>
+        <td>A++</td>
+        <td>3 години</td>
+        <td>24 dB(A)</td>
+        <td class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="cta">
+  <h2 class="fade-up">Не сте сигурни коя марка да изберете?</h2>
+  <p class="fade-up">Нашите специалисти ще ви помогнат да изберете идеалния климатик за вашите нужди и бюджет. Консултацията е безплатна.</p>
+  <a href="contact.html" class="btn btn-white fade-up">Безплатна консултация</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>КлимаПро Сервиз</h4>
+      <p>Вашият надежден партньор за климатични решения в София и региона. Над 15 години опит в монтажа и сервиза на климатични системи от водещи световни марки.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <a href="index.html">Начало</a>
+      <a href="about.html">За нас</a>
+      <a href="services.html">Услуги</a>
+      <a href="brands.html">Марки</a>
+      <a href="contact.html">Контакти</a>
+    </div>
+    <div class="footer-col">
+      <h4>Работно време</h4>
+      <p>Понеделник - Петък<br>08:00 - 18:00</p>
+      <p style="margin-top:10px">Събота<br>09:00 - 14:00</p>
+      <p style="margin-top:10px">Неделя<br>Само аварийни</p>
+    </div>
+    <div class="footer-col">
+      <h4>Контакти</h4>
+      <p>&#128222; 0888 123 456</p>
+      <p>&#128231; info@klimapro.bg</p>
+      <p>&#128205; бул. Витоша 120,<br>1000 София</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 КлимаПро Сервиз. Всички права запазени.
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  const m=document.getElementById('mobileMenu');
+  m.style.display=m.style.display==='block'?'none':'block';
+}
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})
+},{threshold:0.15});
+document.querySelectorAll('.fade-up,.fade-left,.fade-right').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

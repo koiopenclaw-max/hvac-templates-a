@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HVAC Шаблони България — Колекция A</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0f0f13; color: #fff; min-height: 100vh; }
+        .hero { text-align: center; padding: 80px 20px 40px; background: linear-gradient(135deg, #0f0f13 0%, #1a1a2e 50%, #0f0f13 100%); }
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 12px; background: linear-gradient(135deg, #fff 0%, #a0a0b0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.1rem; color: #888; max-width: 600px; margin: 0 auto; }
+        .badge { display: inline-block; background: linear-gradient(135deg, #7C4DFF, #FF6B35); padding: 6px 18px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 20px; letter-spacing: 1px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
+        .card { background: #1a1a24; border-radius: 16px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; text-decoration: none; color: #fff; border: 1px solid #2a2a3a; }
+        .card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .card-preview { height: 200px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .card-preview::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 60%, #1a1a24); }
+        .card-body { padding: 24px; }
+        .card-body h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+        .card-body p { font-size: 0.9rem; color: #999; line-height: 1.6; margin-bottom: 16px; }
+        .palette { display: flex; gap: 6px; margin-bottom: 16px; }
+        .swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #333; }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag { background: #2a2a3a; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; color: #aaa; }
+        .enter-btn { display: inline-block; margin-top: 16px; padding: 10px 24px; background: linear-gradient(135deg, var(--accent1), var(--accent2, var(--accent1))); border-radius: 8px; font-weight: 600; font-size: 0.85rem; color: #fff; text-decoration: none; transition: opacity 0.2s; }
+        .enter-btn:hover { opacity: 0.85; }
+        .pages-list { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+        .pages-list a { color: #7C4DFF; font-size: 0.78rem; text-decoration: none; padding: 3px 10px; background: rgba(124,77,255,0.1); border-radius: 6px; transition: background 0.2s; }
+        .pages-list a:hover { background: rgba(124,77,255,0.25); }
+        footer { text-align: center; padding: 40px 20px; color: #555; font-size: 0.85rem; border-top: 1px solid #1a1a2a; }
+
+        /* Card-specific preview backgrounds */
+        .preview-1 { background: linear-gradient(135deg, #1B2838, #2a3f55); }
+        .preview-1 .preview-icon { color: #FF6B35; font-size: 3rem; z-index: 1; }
+        .preview-2 { background: linear-gradient(135deg, #0A1628, #0d2137); }
+        .preview-2 .preview-icon { color: #4ECDC4; font-size: 3rem; z-index: 1; }
+        .preview-3 { background: linear-gradient(135deg, #2D5016, #3a6b1e); }
+        .preview-3 .preview-icon { color: #E8F5E9; font-size: 3rem; z-index: 1; }
+        .preview-4 { background: linear-gradient(135deg, #B71C1C, #d32f2f); }
+        .preview-4 .preview-icon { color: #fff; font-size: 3rem; z-index: 1; }
+        .preview-5 { background: linear-gradient(135deg, #1A237E, #283593); }
+        .preview-5 .preview-icon { color: #7C4DFF; font-size: 3rem; z-index: 1; }
+
+        .pattern { position: absolute; inset: 0; opacity: 0.08; background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 20px 20px; }
+        .font-info { font-size: 0.78rem; color: #666; margin-top: 4px; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="badge">КОЛЕКЦИЯ A — БЪЛГАРИЯ</div>
+        <h1>HVAC Уебсайт Шаблони</h1>
+        <p>5 премиум многостранични шаблона за климатични компании. Всеки с уникален дизайн, палитра и характер.</p>
+    </div>
+
+    <div class="grid">
+        <!-- Site 1 -->
+        <div class="card" style="--accent1: #FF6B35; --accent2: #1B2838;">
+            <div class="card-preview preview-1">
+                <div class="pattern"></div>
+                <div class="preview-icon">❄️🔥</div>
+            </div>
+            <div class="card-body">
+                <h2>Site 1 — КлимаПро Сервиз</h2>
+                <div class="palette">
+                    <div class="swatch" style="background: #1B2838;"></div>
+                    <div class="swatch" style="background: #FFFFFF; border-color: #555;"></div>
+                    <div class="swatch" style="background: #FF6B35;"></div>
+                </div>
+                <p>Професионален сервиз. Динамичен оранжев акцент, процесна времева линия, SVG анимации.</p>
+                <div class="font-info">Barlow Condensed + Barlow</div>
+                <div class="tags">
+                    <span class="tag">Професионален</span>
+                    <span class="tag">Процес</span>
+                    <span class="tag">Контраст</span>
+                </div>
+                <a href="site-1-service/index.html" class="enter-btn">Отвори сайта →</a>
+                <div class="pages-list">
+                    <a href="site-1-service/index.html">Начало</a>
+                    <a href="site-1-service/about.html">За нас</a>
+                    <a href="site-1-service/services.html">Услуги</a>
+                    <a href="site-1-service/brands.html">Марки</a>
+                    <a href="site-1-service/contact.html">Контакти</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Site 2 -->
+        <div class="card" style="--accent1: #4ECDC4; --accent2: #0A1628;">
+            <div class="card-preview preview-2">
+                <div class="pattern"></div>
+                <div class="preview-icon">⚡</div>
+            </div>
+            <div class="card-body">
+                <h2>Site 2 — ТехноКлима БГ</h2>
+                <div class="palette">
+                    <div class="swatch" style="background: #0A1628;"></div>
+                    <div class="swatch" style="background: #4ECDC4;"></div>
+                    <div class="swatch" style="background: #F7F7F7; border-color: #555;"></div>
+                </div>
+                <p>Високотехнологичен дизайн. Тюркоазени градиенти, A+++ визуализация, smart home интеграция.</p>
+                <div class="font-info">Saira Condensed + IBM Plex Sans</div>
+                <div class="tags">
+                    <span class="tag">High-Tech</span>
+                    <span class="tag">Smart Home</span>
+                    <span class="tag">Ефективност</span>
+                </div>
+                <a href="site-2-tech/index.html" class="enter-btn">Отвори сайта →</a>
+                <div class="pages-list">
+                    <a href="site-2-tech/index.html">Начало</a>
+                    <a href="site-2-tech/about.html">За нас</a>
+                    <a href="site-2-tech/services.html">Услуги</a>
+                    <a href="site-2-tech/brands.html">Марки</a>
+                    <a href="site-2-tech/contact.html">Контакти</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Site 3 -->
+        <div class="card" style="--accent1: #4CAF50; --accent2: #2D5016;">
+            <div class="card-preview preview-3">
+                <div class="pattern"></div>
+                <div class="preview-icon">🌿</div>
+            </div>
+            <div class="card-body">
+                <h2>Site 3 — ЕкоКлимат</h2>
+                <div class="palette">
+                    <div class="swatch" style="background: #2D5016;"></div>
+                    <div class="swatch" style="background: #E8F5E9;"></div>
+                    <div class="swatch" style="background: #795548;"></div>
+                </div>
+                <p>Еко-дизайн с органични форми. Термопомпа vs климатик таблица, CO₂ брояч, зелени градиенти.</p>
+                <div class="font-info">Nunito + Libre Franklin</div>
+                <div class="tags">
+                    <span class="tag">Еко</span>
+                    <span class="tag">Термопомпи</span>
+                    <span class="tag">Зелено</span>
+                </div>
+                <a href="site-3-eco/index.html" class="enter-btn">Отвори сайта →</a>
+                <div class="pages-list">
+                    <a href="site-3-eco/index.html">Начало</a>
+                    <a href="site-3-eco/about.html">За нас</a>
+                    <a href="site-3-eco/services.html">Услуги</a>
+                    <a href="site-3-eco/brands.html">Марки</a>
+                    <a href="site-3-eco/contact.html">Контакти</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Site 4 -->
+        <div class="card" style="--accent1: #f44336; --accent2: #B71C1C;">
+            <div class="card-preview preview-4">
+                <div class="pattern"></div>
+                <div class="preview-icon">🚨</div>
+            </div>
+            <div class="card-body">
+                <h2>Site 4 — Аварийно КЛИМА 24/7</h2>
+                <div class="palette">
+                    <div class="swatch" style="background: #B71C1C;"></div>
+                    <div class="swatch" style="background: #212121;"></div>
+                    <div class="swatch" style="background: #FFFFFF; border-color: #555;"></div>
+                </div>
+                <p>Аварийна тема. Пулсиращ бутон, време за реакция 45 мин, ясни цени, зони на обслужване.</p>
+                <div class="font-info">Archivo Black + Work Sans</div>
+                <div class="tags">
+                    <span class="tag">Аварийно</span>
+                    <span class="tag">24/7</span>
+                    <span class="tag">Бързо</span>
+                </div>
+                <a href="site-4-emergency/index.html" class="enter-btn">Отвори сайта →</a>
+                <div class="pages-list">
+                    <a href="site-4-emergency/index.html">Начало</a>
+                    <a href="site-4-emergency/about.html">За нас</a>
+                    <a href="site-4-emergency/services.html">Услуги</a>
+                    <a href="site-4-emergency/brands.html">Марки</a>
+                    <a href="site-4-emergency/contact.html">Контакти</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Site 5 -->
+        <div class="card" style="--accent1: #7C4DFF; --accent2: #1A237E;">
+            <div class="card-preview preview-5">
+                <div class="pattern"></div>
+                <div class="preview-icon">📱</div>
+            </div>
+            <div class="card-body">
+                <h2>Site 5 — СмартКлима</h2>
+                <div class="palette">
+                    <div class="swatch" style="background: #1A237E;"></div>
+                    <div class="swatch" style="background: #7C4DFF;"></div>
+                    <div class="swatch" style="background: #E8EAF6;"></div>
+                </div>
+                <p>Smart home HVAC. Телефон mockup, WiFi управление, автоматизация, модерен grid layout.</p>
+                <div class="font-info">Exo 2 + Rubik</div>
+                <div class="tags">
+                    <span class="tag">Smart Home</span>
+                    <span class="tag">WiFi</span>
+                    <span class="tag">Автоматизация</span>
+                </div>
+                <a href="site-5-smart/index.html" class="enter-btn">Отвори сайта →</a>
+                <div class="pages-list">
+                    <a href="site-5-smart/index.html">Начало</a>
+                    <a href="site-5-smart/about.html">За нас</a>
+                    <a href="site-5-smart/services.html">Услуги</a>
+                    <a href="site-5-smart/brands.html">Марки</a>
+                    <a href="site-5-smart/contact.html">Контакти</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>HVAC Шаблони — Колекция A — 5 сайта × 5 страници = 25 страници</p>
+    </footer>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

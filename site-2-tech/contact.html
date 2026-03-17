@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакти - ТехноКлима БГ</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#0A1628;--turquoise:#4ECDC4;--light:#F7F7F7;--grad:linear-gradient(135deg,#4ECDC4,#2AB7AD);}
+body{font-family:'IBM Plex Sans',sans-serif;color:#333;background:var(--light);overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Saira Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;}
+a{text-decoration:none;color:inherit;}
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+.emergency{background:var(--navy);color:#fff;text-align:center;padding:8px;font-size:.85rem;}
+.emergency a{color:var(--turquoise);font-weight:600;}
+nav{background:rgba(10,22,40,.97);padding:0 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1000;backdrop-filter:blur(10px);}
+.logo{font-family:'Saira Condensed',sans-serif;color:#fff;font-size:1.6rem;font-weight:800;padding:18px 0;}
+.logo span{color:var(--turquoise);}
+.nav-links{display:flex;gap:30px;list-style:none;}
+.nav-links a{color:#ccc;font-size:.95rem;font-weight:500;transition:color .3s;padding:20px 0;display:block;}
+.nav-links a:hover,.nav-links a.active{color:var(--turquoise);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:10px;}
+.hamburger span{width:25px;height:2px;background:#fff;transition:all .3s;}
+.page-hero{background:var(--navy);padding:100px 8% 80px;position:relative;overflow:hidden;text-align:center;}
+.page-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(78,205,196,.1) 1px,transparent 1px);background-size:28px 28px;}
+.page-hero h1{color:#fff;font-size:3rem;position:relative;z-index:2;}
+.page-hero h1 span{color:var(--turquoise);}
+.page-hero p{color:rgba(255,255,255,.6);margin-top:15px;font-size:1.1rem;position:relative;z-index:2;}
+/* Quick Response */
+.quick-response{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;padding:0 8%;margin-top:-40px;position:relative;z-index:10;}
+.qr-card{background:#fff;border-radius:12px;padding:30px 25px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.08);border-top:3px solid var(--turquoise);}
+.qr-card .qr-icon{font-size:2rem;margin-bottom:12px;}
+.qr-card h4{color:var(--navy);margin-bottom:8px;font-size:1.1rem;}
+.qr-card p{color:#666;font-size:.9rem;line-height:1.5;}
+.qr-card a{color:var(--turquoise);font-weight:600;}
+/* Main Contact */
+.contact-main{padding:80px 8%;display:grid;grid-template-columns:1.2fr 1fr;gap:50px;}
+/* Form */
+.form-section h2{color:var(--navy);font-size:2.2rem;margin-bottom:10px;}
+.form-section>p{color:#666;margin-bottom:30px;}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-weight:500;color:var(--navy);margin-bottom:6px;font-size:.9rem;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:13px 16px;border:2px solid #e0e0e0;border-radius:8px;font-family:'IBM Plex Sans',sans-serif;font-size:.95rem;transition:border-color .3s;background:#fff;color:#333;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--turquoise);}
+.form-group textarea{resize:vertical;min-height:100px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.submit-btn{width:100%;padding:15px;background:var(--grad);color:#fff;border:none;border-radius:8px;font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:transform .3s,box-shadow .3s;}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(78,205,196,.4);}
+.form-note{text-align:center;margin-top:12px;font-size:.8rem;color:#999;}
+/* Info Side */
+.info-section h2{color:var(--navy);font-size:2rem;margin-bottom:25px;}
+.info-block{margin-bottom:30px;padding-bottom:25px;border-bottom:1px solid #eee;}
+.info-block:last-child{border-bottom:none;}
+.info-block h4{color:var(--navy);font-size:1rem;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.info-block p{color:#555;font-size:.95rem;line-height:1.7;}
+.info-block a{color:var(--turquoise);font-weight:500;}
+/* Hours */
+.hours-table{width:100%;}
+.hours-table tr{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f0f0;}
+.hours-table .day{color:#555;font-size:.9rem;}
+.hours-table .time{color:var(--navy);font-weight:500;font-size:.9rem;}
+.hours-table .emergency-row .time{color:var(--turquoise);}
+/* Map */
+.map-section{padding:0 8% 80px;}
+.map-placeholder{width:100%;height:350px;background:var(--navy);border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.map-placeholder::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(78,205,196,.08) 1px,transparent 1px);background-size:20px 20px;}
+.map-inner{text-align:center;position:relative;z-index:2;}
+.map-inner .map-icon{font-size:3rem;margin-bottom:15px;}
+.map-inner p{color:rgba(255,255,255,.7);font-size:1rem;}
+.map-inner a{color:var(--turquoise);font-weight:600;font-size:.95rem;display:inline-block;margin-top:10px;}
+/* Guarantee */
+.guarantee{background:var(--navy);padding:60px 8%;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center;position:relative;overflow:hidden;}
+.guarantee::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(78,205,196,.06) 1px,transparent 1px);background-size:25px 25px;}
+.g-card{position:relative;z-index:2;}
+.g-card .g-icon{font-size:2rem;margin-bottom:12px;color:var(--turquoise);}
+.g-card h4{color:#fff;font-size:1.1rem;margin-bottom:8px;}
+.g-card p{color:rgba(255,255,255,.5);font-size:.9rem;line-height:1.5;}
+/* Footer */
+footer{background:var(--navy);color:rgba(255,255,255,.6);padding:60px 8% 30px;border-top:1px solid rgba(78,205,196,.1);}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-bottom:40px;}
+.footer-grid h4{color:#fff;font-size:1.1rem;margin-bottom:15px;}
+.footer-grid p,.footer-grid li{font-size:.9rem;line-height:1.8;list-style:none;}
+.footer-grid a{transition:color .3s;}
+.footer-grid a:hover{color:var(--turquoise);}
+.social-links{display:flex;gap:12px;margin-top:10px;}
+.social-links a{width:36px;height:36px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .3s;}
+.social-links a:hover{background:var(--turquoise);border-color:var(--turquoise);color:var(--navy);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;text-align:center;font-size:.85rem;}
+@media(max-width:768px){
+.hamburger{display:flex;}
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;padding:10px 0;}
+.nav-links.open{display:flex;}
+.nav-links a{padding:14px 25px;}
+.quick-response{grid-template-columns:1fr;margin-top:-20px;}
+.contact-main{grid-template-columns:1fr;}
+.form-row{grid-template-columns:1fr;}
+.guarantee{grid-template-columns:1fr;}
+.footer-grid{grid-template-columns:repeat(2,1fr);}
+.page-hero h1{font-size:2.2rem;}
+}
+</style>
+</head>
+<body>
+<div class="emergency">24/7 Аварийна поддръжка: <a href="tel:0899456789">0899 456 789</a> | Безплатен оглед при монтаж</div>
+<nav>
+<a href="index.html" class="logo">Техно<span>Клима</span> БГ</a>
+<ul class="nav-links">
+<li><a href="index.html">Начало</a></li>
+<li><a href="about.html">За нас</a></li>
+<li><a href="services.html">Услуги</a></li>
+<li><a href="brands.html">Марки</a></li>
+<li><a href="contact.html" class="active">Контакти</a></li>
+</ul>
+<div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+<span></span><span></span><span></span>
+</div>
+</nav>
+<section class="page-hero">
+<h1>Свържете се с <span>Нас</span></h1>
+<p>Заявете безплатен оглед или задайте вашите въпроси - отговаряме до 30 минути</p>
+</section>
+<section class="quick-response fade-in">
+<div class="qr-card">
+<div class="qr-icon">&#9742;</div>
+<h4>Обадете се</h4>
+<p><a href="tel:0899456789">0899 456 789</a><br>Пон-Пет 08:00-18:00</p>
+</div>
+<div class="qr-card">
+<div class="qr-icon">&#9993;</div>
+<h4>Пишете ни</h4>
+<p><a href="mailto:office@technoklima.bg">office@technoklima.bg</a><br>Отговор до 30 минути</p>
+</div>
+<div class="qr-card">
+<div class="qr-icon">&#128205;</div>
+<h4>Посетете ни</h4>
+<p>бул. Цариградско шосе 120<br>1113 София, България</p>
+</div>
+</section>
+<section class="contact-main">
+<div class="form-section fade-in">
+<h2>Заяви Оглед</h2>
+<p>Попълнете формата и наш специалист ще се свърже с вас до 30 минути в работно време</p>
+<form onsubmit="event.preventDefault();alert('Заявката е изпратена успешно! Ще се свържем с вас до 30 минути.');">
+<div class="form-row">
+<div class="form-group">
+<label for="name">Име и Фамилия *</label>
+<input type="text" id="name" name="name" placeholder="Вашето име" required>
+</div>
+<div class="form-group">
+<label for="phone">Телефон *</label>
+<input type="tel" id="phone" name="phone" placeholder="0899 000 000" required>
+</div>
+</div>
+<div class="form-group">
+<label for="address">Адрес на обекта *</label>
+<input type="text" id="address" name="address" placeholder="Град, ж.к./ул., номер" required>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="service">Тип Услуга</label>
+<select id="service" name="service">
+<option value="">Изберете услуга</option>
+<option value="montaj">Монтаж на климатик</option>
+<option value="servis">Сервиз и поддръжка</option>
+<option value="otoplenie">Отоплителна система</option>
+<option value="ventilacia">Вентилация</option>
+<option value="termopompa">Термопомпа</option>
+<option value="smart">Smart Home интеграция</option>
+<option value="drugo">Друго</option>
+</select>
+</div>
+<div class="form-group">
+<label for="date">Предпочитана Дата</label>
+<input type="date" id="date" name="date">
+</div>
+</div>
+<div class="form-group">
+<label for="message">Допълнителна информация</label>
+<textarea id="message" name="message" placeholder="Опишете вашите нужди, площ на помещението, предпочитания..."></textarea>
+</div>
+<button type="submit" class="submit-btn">Изпрати Заявка</button>
+<p class="form-note">* Задължителни полета. Вашите данни са защитени и няма да бъдат споделяни с трети страни.</p>
+</form>
+</div>
+<div class="info-section fade-in">
+<h2>Информация</h2>
+<div class="info-block">
+<h4>&#128222; Телефон</h4>
+<p>Офис: <a href="tel:029876543">02 987 65 43</a></p>
+<p>Мобилен: <a href="tel:0899456789">0899 456 789</a></p>
+<p>Аварийно (24/7): <a href="tel:0899456789">0899 456 789</a></p>
+</div>
+<div class="info-block">
+<h4>&#9993; Имейл</h4>
+<p><a href="mailto:office@technoklima.bg">office@technoklima.bg</a></p>
+<p><a href="mailto:service@technoklima.bg">service@technoklima.bg</a></p>
+</div>
+<div class="info-block">
+<h4>&#128205; Адрес</h4>
+<p>бул. Цариградско шосе 120<br>1113 София, България</p>
+</div>
+<div class="info-block">
+<h4>&#128339; Работно Време</h4>
+<table class="hours-table">
+<tr><span class="day">Понеделник - Петък</span><span class="time">08:00 - 18:00</span></tr>
+<tr><span class="day">Събота</span><span class="time">09:00 - 14:00</span></tr>
+<tr><span class="day">Неделя</span><span class="time">Почивен ден</span></tr>
+<tr class="emergency-row"><span class="day">Аварийно обслужване</span><span class="time">24/7</span></tr>
+</table>
+</div>
+</div>
+</section>
+<section class="map-section fade-in">
+<div class="map-placeholder">
+<div class="map-inner">
+<div class="map-icon">&#127759;</div>
+<p>бул. Цариградско шосе 120, София</p>
+<a href="https://maps.google.com" target="_blank">Отвори в Google Maps &rarr;</a>
+</div>
+</div>
+</section>
+<section class="guarantee fade-in">
+<div class="g-card">
+<div class="g-icon">&#9889;</div>
+<h4>Бърз Отговор</h4>
+<p>Отговаряме на всички запитвания в рамките на 30 минути в работно време</p>
+</div>
+<div class="g-card">
+<div class="g-icon">&#128736;</div>
+<h4>Безплатен Оглед</h4>
+<p>Професионален оглед на обекта без никакво задължение от ваша страна</p>
+</div>
+<div class="g-card">
+<div class="g-icon">&#128176;</div>
+<h4>Точна Цена</h4>
+<p>Без скрити разходи - получавате окончателна оферта преди началото на работата</p>
+</div>
+</section>
+<footer>
+<div class="footer-grid">
+<div><h4>ТехноКлима БГ</h4><p>Интелигентни климатични решения за дома и офиса. Лицензиран инсталатор с над 12 години опит.</p><div class="social-links"><a href="#">Fb</a><a href="#">Ig</a><a href="#">Yt</a></div></div>
+<div><h4>Навигация</h4><ul><li><a href="index.html">Начало</a></li><li><a href="about.html">За нас</a></li><li><a href="services.html">Услуги</a></li><li><a href="brands.html">Марки</a></li><li><a href="contact.html">Контакти</a></li></ul></div>
+<div><h4>Услуги</h4><ul><li><a href="services.html">Монтаж на климатици</a></li><li><a href="services.html">Сервиз и поддръжка</a></li><li><a href="services.html">Термопомпи</a></li><li><a href="services.html">Вентилация</a></li><li><a href="services.html">Умен дом</a></li></ul></div>
+<div><h4>Работно Време</h4><p>Пон - Пет: 08:00 - 18:00</p><p>Събота: 09:00 - 14:00</p><p>Неделя: Почивен ден</p><p style="margin-top:10px;color:var(--turquoise);">Аварийно: 24/7</p><p style="margin-top:10px;">&#9742; <a href="tel:0899456789">0899 456 789</a></p></div>
+</div>
+<div class="footer-bottom">&copy; 2026 ТехноКлима БГ. Всички права запазени.</div>
+</footer>
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

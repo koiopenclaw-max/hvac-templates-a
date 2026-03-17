@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Марки - ТехноКлима БГ</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#0A1628;--turquoise:#4ECDC4;--light:#F7F7F7;--grad:linear-gradient(135deg,#4ECDC4,#2AB7AD);}
+body{font-family:'IBM Plex Sans',sans-serif;color:#333;background:var(--light);overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Saira Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;}
+a{text-decoration:none;color:inherit;}
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+.emergency{background:var(--navy);color:#fff;text-align:center;padding:8px;font-size:.85rem;}
+.emergency a{color:var(--turquoise);font-weight:600;}
+nav{background:rgba(10,22,40,.97);padding:0 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1000;backdrop-filter:blur(10px);}
+.logo{font-family:'Saira Condensed',sans-serif;color:#fff;font-size:1.6rem;font-weight:800;padding:18px 0;}
+.logo span{color:var(--turquoise);}
+.nav-links{display:flex;gap:30px;list-style:none;}
+.nav-links a{color:#ccc;font-size:.95rem;font-weight:500;transition:color .3s;padding:20px 0;display:block;}
+.nav-links a:hover,.nav-links a.active{color:var(--turquoise);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:10px;}
+.hamburger span{width:25px;height:2px;background:#fff;transition:all .3s;}
+.page-hero{background:var(--navy);padding:100px 8% 80px;position:relative;overflow:hidden;text-align:center;}
+.page-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(78,205,196,.1) 1px,transparent 1px);background-size:28px 28px;}
+.page-hero h1{color:#fff;font-size:3rem;position:relative;z-index:2;}
+.page-hero h1 span{color:var(--turquoise);}
+.page-hero p{color:rgba(255,255,255,.6);margin-top:15px;font-size:1.1rem;position:relative;z-index:2;}
+/* Why Premium */
+.why-premium{padding:80px 8%;text-align:center;}
+.why-premium h2{color:var(--navy);font-size:2.2rem;margin-bottom:15px;}
+.why-premium>p{color:#666;max-width:650px;margin:0 auto 50px;}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;}
+.why-card{background:#fff;border-radius:10px;padding:35px 20px;box-shadow:0 4px 15px rgba(0,0,0,.05);text-align:center;transition:transform .3s;}
+.why-card:hover{transform:translateY(-4px);}
+.why-card .w-icon{font-size:2.2rem;margin-bottom:15px;}
+.why-card h4{color:var(--navy);margin-bottom:8px;font-size:1rem;}
+.why-card p{color:#666;font-size:.85rem;line-height:1.6;}
+/* Brand Cards */
+.brands-section{padding:60px 8% 80px;}
+.brand-card{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:center;background:#fff;border-radius:16px;padding:40px;margin-bottom:35px;box-shadow:0 5px 20px rgba(0,0,0,.05);border:2px solid transparent;transition:border-color .4s;position:relative;overflow:hidden;}
+.brand-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);opacity:0;transition:opacity .4s;}
+.brand-card:hover{border-color:rgba(78,205,196,.3);}
+.brand-card:hover::before{opacity:1;}
+.brand-logo-area{text-align:center;padding:30px;background:var(--light);border-radius:12px;position:relative;}
+.brand-logo-area h2{font-size:2.4rem;color:var(--navy);margin-bottom:8px;}
+.brand-logo-area .partner-badge{display:inline-block;background:var(--grad);color:#fff;font-size:.7rem;font-weight:600;padding:4px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;}
+.brand-details h3{color:var(--navy);font-size:1.5rem;margin-bottom:12px;}
+.brand-details p{color:#555;line-height:1.7;margin-bottom:15px;}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:15px;}
+.spec{background:var(--light);border-radius:8px;padding:15px;text-align:center;}
+.spec .spec-val{font-family:'Saira Condensed',sans-serif;font-size:1.4rem;color:var(--turquoise);font-weight:700;}
+.spec .spec-label{font-size:.75rem;color:#888;margin-top:3px;}
+/* Comparison */
+.comparison{background:var(--navy);padding:80px 8%;text-align:center;position:relative;overflow:hidden;}
+.comparison::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(78,205,196,.06) 1px,transparent 1px);background-size:25px 25px;}
+.comparison h2{color:#fff;font-size:2.2rem;margin-bottom:50px;position:relative;z-index:2;}
+.comp-table{width:100%;max-width:900px;margin:0 auto;border-collapse:collapse;position:relative;z-index:2;}
+.comp-table th{background:rgba(78,205,196,.15);color:var(--turquoise);padding:14px 16px;text-align:left;font-family:'Saira Condensed',sans-serif;font-size:1rem;text-transform:uppercase;}
+.comp-table td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.7);font-size:.9rem;}
+.comp-table tr:hover td{background:rgba(78,205,196,.04);}
+.check{color:var(--turquoise);font-weight:700;}
+/* CTA */
+.cta-section{background:var(--grad);padding:70px 8%;text-align:center;}
+.cta-section h2{color:#fff;font-size:2.2rem;margin-bottom:15px;}
+.cta-section p{color:rgba(255,255,255,.85);margin-bottom:25px;font-size:1.05rem;}
+.btn{display:inline-block;padding:14px 36px;background:#fff;color:var(--navy);font-weight:700;border-radius:6px;transition:transform .3s;font-size:.95rem;}
+.btn:hover{transform:translateY(-2px);}
+/* Footer */
+footer{background:var(--navy);color:rgba(255,255,255,.6);padding:60px 8% 30px;}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-bottom:40px;}
+.footer-grid h4{color:#fff;font-size:1.1rem;margin-bottom:15px;}
+.footer-grid p,.footer-grid li{font-size:.9rem;line-height:1.8;list-style:none;}
+.footer-grid a{transition:color .3s;}
+.footer-grid a:hover{color:var(--turquoise);}
+.social-links{display:flex;gap:12px;margin-top:10px;}
+.social-links a{width:36px;height:36px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .3s;}
+.social-links a:hover{background:var(--turquoise);border-color:var(--turquoise);color:var(--navy);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;text-align:center;font-size:.85rem;}
+@media(max-width:768px){
+.hamburger{display:flex;}
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;padding:10px 0;}
+.nav-links.open{display:flex;}
+.nav-links a{padding:14px 25px;}
+.brand-card{grid-template-columns:1fr;}
+.specs{grid-template-columns:1fr;}
+.why-grid{grid-template-columns:repeat(2,1fr);}
+.comp-table{font-size:.8rem;}
+.comp-table th,.comp-table td{padding:8px 10px;}
+.footer-grid{grid-template-columns:repeat(2,1fr);}
+.page-hero h1{font-size:2.2rem;}
+}
+</style>
+</head>
+<body>
+<div class="emergency">24/7 Аварийна поддръжка: <a href="tel:0899456789">0899 456 789</a> | Безплатен оглед при монтаж</div>
+<nav>
+<a href="index.html" class="logo">Техно<span>Клима</span> БГ</a>
+<ul class="nav-links">
+<li><a href="index.html">Начало</a></li>
+<li><a href="about.html">За нас</a></li>
+<li><a href="services.html">Услуги</a></li>
+<li><a href="brands.html" class="active">Марки</a></li>
+<li><a href="contact.html">Контакти</a></li>
+</ul>
+<div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+<span></span><span></span><span></span>
+</div>
+</nav>
+<section class="page-hero">
+<h1>Премиум <span>Марки</span></h1>
+<p>Работим само с водещи световни производители на климатична техника</p>
+</section>
+<section class="why-premium fade-in">
+<h2>Защо Премиум Марки?</h2>
+<p>Избираме партньорство само с производители, които гарантират надеждност, ефективност и дълъг живот на продуктите</p>
+<div class="why-grid">
+<div class="why-card"><div class="w-icon">&#9889;</div><h4>Енергоспестяване</h4><p>До 60% по-ниска консумация спрямо бюджетните модели</p></div>
+<div class="why-card"><div class="w-icon">&#128274;</div><h4>Надеждност</h4><p>Компресори с ресурс над 15 години непрекъсната работа</p></div>
+<div class="why-card"><div class="w-icon">&#128263;</div><h4>Тишина</h4><p>Ниво на шум от само 19 dB - по-тихо от шепот</p></div>
+<div class="why-card"><div class="w-icon">&#127968;</div><h4>Smart Функции</h4><p>Wi-Fi, AI сензори, гласово управление и автоматизация</p></div>
+</div>
+</section>
+<section class="brands-section">
+<div class="brand-card fade-in">
+<div class="brand-logo-area">
+<h2>Daikin</h2>
+<div class="partner-badge">D1+ Премиум Партньор</div>
+</div>
+<div class="brand-details">
+<h3>Световен Лидер в Климатизацията</h3>
+<p>Японски производител номер 1 в света. Единственият бранд, който произвежда собствен хладилен агент. Серията Stylish и Perfera предлагат безкомпромисен дизайн и ефективност.</p>
+<div class="specs">
+<div class="spec"><div class="spec-val">A+++</div><div class="spec-label">Енергиен клас</div></div>
+<div class="spec"><div class="spec-val">19 dB</div><div class="spec-label">Мин. шум</div></div>
+<div class="spec"><div class="spec-val">5.1 COP</div><div class="spec-label">Ефективност</div></div>
+</div>
+</div>
+</div>
+<div class="brand-card fade-in">
+<div class="brand-logo-area">
+<h2>Mitsubishi</h2>
+<div class="partner-badge">Оторизиран инсталатор</div>
+</div>
+<div class="brand-details">
+<h3>Японско Качество и Иновации</h3>
+<p>Mitsubishi Electric е синоним на прецизност. Серията MSZ-LN Kirigamine с 3D сензор за движение автоматично насочва въздушния поток. Перфектен за взискателни клиенти.</p>
+<div class="specs">
+<div class="spec"><div class="spec-val">A+++</div><div class="spec-label">Енергиен клас</div></div>
+<div class="spec"><div class="spec-val">21 dB</div><div class="spec-label">Мин. шум</div></div>
+<div class="spec"><div class="spec-val">4.8 COP</div><div class="spec-label">Ефективност</div></div>
+</div>
+</div>
+</div>
+<div class="brand-card fade-in">
+<div class="brand-logo-area">
+<h2>Toshiba</h2>
+<div class="partner-badge">Сертифициран партньор</div>
+</div>
+<div class="brand-details">
+<h3>Пионер в Инверторната Технология</h3>
+<p>Toshiba създаде първия инверторен климатик в света. Серията Shorai Edge предлага изключителна ефективност с елегантен дизайн. Ултрависока ефективност при отопление до -15&deg;C.</p>
+<div class="specs">
+<div class="spec"><div class="spec-val">A+++</div><div class="spec-label">Енергиен клас</div></div>
+<div class="spec"><div class="spec-val">20 dB</div><div class="spec-label">Мин. шум</div></div>
+<div class="spec"><div class="spec-val">4.6 COP</div><div class="spec-label">Ефективност</div></div>
+</div>
+</div>
+</div>
+<div class="brand-card fade-in">
+<div class="brand-logo-area">
+<h2>Fujitsu</h2>
+<div class="partner-badge">Оторизиран дилър</div>
+</div>
+<div class="brand-details">
+<h3>Технологии за Перфектен Комфорт</h3>
+<p>Fujitsu се отличава с компактен дизайн и мощна производителност. Серията ASYG KM с Human Sensor Technology разпознава присъствие и оптимизира работата автоматично.</p>
+<div class="specs">
+<div class="spec"><div class="spec-val">A++</div><div class="spec-label">Енергиен клас</div></div>
+<div class="spec"><div class="spec-val">22 dB</div><div class="spec-label">Мин. шум</div></div>
+<div class="spec"><div class="spec-val">4.5 COP</div><div class="spec-label">Ефективност</div></div>
+</div>
+</div>
+</div>
+<div class="brand-card fade-in">
+<div class="brand-logo-area">
+<h2>Midea</h2>
+<div class="partner-badge">Официален партньор</div>
+</div>
+<div class="brand-details">
+<h3>Оптимално Съотношение Цена/Качество</h3>
+<p>Midea е най-големият производител на климатици в света. Серията Xtreme Save предлага инверторна технология и Wi-Fi управление на достъпна цена без компромис с надеждността.</p>
+<div class="specs">
+<div class="spec"><div class="spec-val">A++</div><div class="spec-label">Енергиен клас</div></div>
+<div class="spec"><div class="spec-val">24 dB</div><div class="spec-label">Мин. шум</div></div>
+<div class="spec"><div class="spec-val">4.2 COP</div><div class="spec-label">Ефективност</div></div>
+</div>
+</div>
+</div>
+</section>
+<section class="comparison fade-in">
+<h2>Сравнение на Марките</h2>
+<table class="comp-table">
+<tr><th>Характеристика</th><th>Daikin</th><th>Mitsubishi</th><th>Toshiba</th><th>Fujitsu</th><th>Midea</th></tr>
+<tr><td>Инвертор</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+<tr><td>Wi-Fi управление</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+<tr><td>AI сензори</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td>-</td><td class="check">&#10003;</td><td>-</td></tr>
+<tr><td>Работа при -25&deg;C</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td>-</td><td>-</td></tr>
+<tr><td>Самопочистване</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+<tr><td>Гаранция (при нас)</td><td>5 год.</td><td>5 год.</td><td>5 год.</td><td>3 год.</td><td>3 год.</td></tr>
+</table>
+</section>
+<section class="faq fade-in" style="padding:80px 8%;background:#fff;">
+<h2 style="text-align:center;color:var(--navy);font-size:2.2rem;margin-bottom:50px;">Често Задавани Въпроси за Марките</h2>
+<div style="max-width:800px;margin:0 auto;">
+<div style="border-bottom:1px solid #eee;padding:20px 0;">
+<h4 style="color:var(--navy);font-size:1.1rem;margin-bottom:10px;">Коя марка е най-подходяща за апартамент?</h4>
+<p style="color:#555;line-height:1.7;">За стандартен апартамент препоръчваме Toshiba Shorai Edge или Midea Xtreme Save - отлично съотношение цена/качество с инверторна технология и Wi-Fi управление.</p>
+</div>
+<div style="border-bottom:1px solid #eee;padding:20px 0;">
+<h4 style="color:var(--navy);font-size:1.1rem;margin-bottom:10px;">Кой бранд е най-добър за отопление?</h4>
+<p style="color:#555;line-height:1.7;">Daikin и Mitsubishi предлагат модели, работещи ефективно при -25&deg;C външна температура. За основно отопление препоръчваме Daikin серия FTXM с Bluevolution.</p>
+</div>
+<div style="border-bottom:1px solid #eee;padding:20px 0;">
+<h4 style="color:var(--navy);font-size:1.1rem;margin-bottom:10px;">Има ли разлика в гаранцията между марките?</h4>
+<p style="color:#555;line-height:1.7;">При монтаж от нас предлагаме до 5 години гаранция за Daikin, Mitsubishi и Toshiba. За Fujitsu и Midea гаранцията е 3 години с възможност за разширение.</p>
+</div>
+<div style="padding:20px 0;">
+<h4 style="color:var(--navy);font-size:1.1rem;margin-bottom:10px;">Мога ли да управлявам климатика от телефона?</h4>
+<p style="color:#555;line-height:1.7;">Да, всички марки, с които работим, предлагат Wi-Fi модул за управление чрез мобилно приложение. Ние осигуряваме пълната Smart Home интеграция.</p>
+</div>
+</div>
+</section>
+<section class="cta-section fade-in">
+<h2>Кой Бранд е Подходящ за Вас?</h2>
+<p>Свържете се с нас и ще ви помогнем да изберете оптималното решение за вашите нужди и бюджет</p>
+<a href="contact.html" class="btn">Безплатна Консултация</a>
+</section>
+<footer>
+<div class="footer-grid">
+<div><h4>ТехноКлима БГ</h4><p>Интелигентни климатични решения за дома и офиса. Лицензиран инсталатор с над 12 години опит.</p><div class="social-links"><a href="#">Fb</a><a href="#">Ig</a><a href="#">Yt</a></div></div>
+<div><h4>Навигация</h4><ul><li><a href="index.html">Начало</a></li><li><a href="about.html">За нас</a></li><li><a href="services.html">Услуги</a></li><li><a href="brands.html">Марки</a></li><li><a href="contact.html">Контакти</a></li></ul></div>
+<div><h4>Услуги</h4><ul><li><a href="services.html">Монтаж на климатици</a></li><li><a href="services.html">Сервиз и поддръжка</a></li><li><a href="services.html">Термопомпи</a></li><li><a href="services.html">Вентилация</a></li><li><a href="services.html">Умен дом</a></li></ul></div>
+<div><h4>Работно Време</h4><p>Пон - Пет: 08:00 - 18:00</p><p>Събота: 09:00 - 14:00</p><p>Неделя: Почивен ден</p><p style="margin-top:10px;color:var(--turquoise);">Аварийно: 24/7</p><p style="margin-top:10px;">&#9742; <a href="tel:0899456789">0899 456 789</a></p></div>
+</div>
+<div class="footer-bottom">&copy; 2026 ТехноКлима БГ. Всички права запазени.</div>
+</footer>
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

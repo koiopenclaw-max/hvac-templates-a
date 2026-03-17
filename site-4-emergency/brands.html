@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Марки - Бърз Климатик 24/7</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Work Sans',sans-serif;color:#212121;background:#FFFFFF;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Archivo Black',sans-serif;text-transform:uppercase;}
+a{text-decoration:none;color:inherit;}
+.sticky-phone{position:fixed;top:0;left:0;right:0;z-index:1000;background:#B71C1C;color:#FFFFFF;text-align:center;padding:8px;font-family:'Archivo Black',sans-serif;font-size:1.1rem;letter-spacing:1px;display:flex;justify-content:center;align-items:center;gap:10px;}
+.sticky-phone a{color:#FFFFFF;}
+.sticky-phone .pulse-dot{width:12px;height:12px;background:#FFFFFF;border-radius:50%;animation:pulse-dot 1.5s infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
+nav{position:fixed;top:40px;left:0;right:0;z-index:999;background:rgba(33,33,33,.95);padding:15px 40px;display:flex;justify-content:space-between;align-items:center;}
+nav .logo{font-family:'Archivo Black',sans-serif;color:#B71C1C;font-size:1.3rem;}
+nav .links{display:flex;gap:25px;}
+nav .links a{color:#FFFFFF;font-weight:600;font-size:.95rem;transition:color .3s;}
+nav .links a:hover{color:#B71C1C;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.hamburger span{width:28px;height:3px;background:#FFFFFF;transition:.3s;}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(33,33,33,.98);z-index:998;flex-direction:column;justify-content:center;align-items:center;gap:30px;}
+.mobile-menu.active{display:flex;}
+.mobile-menu a{color:#FFFFFF;font-family:'Archivo Black',sans-serif;font-size:1.8rem;}
+.page-hero{margin-top:100px;padding:80px 20px;background:#212121;text-align:center;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1400') center/cover;opacity:.1;}
+.page-hero *{position:relative;z-index:1;}
+.page-hero h1{color:#FFFFFF;font-size:2.8rem;margin-bottom:15px;}
+.page-hero h1 span{color:#B71C1C;}
+.page-hero p{color:#ccc;font-size:1.1rem;max-width:650px;margin:0 auto;}
+.section{padding:70px 20px;max-width:1100px;margin:0 auto;}
+.section.dark{background:#212121;color:#FFFFFF;max-width:100%;padding:70px 20px;}
+.section.dark .inner{max-width:1100px;margin:0 auto;}
+.section h2{font-size:2.2rem;margin-bottom:40px;text-align:center;}
+.section h2 span{color:#B71C1C;}
+.brands-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:35px;}
+.brand-card{background:#FFFFFF;border-radius:16px;overflow:hidden;box-shadow:0 4px 25px rgba(0,0,0,.08);border:3px solid transparent;transition:border-color .3s,transform .3s;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s,border-color .3s;}
+.brand-card.visible{opacity:1;transform:translateY(0);}
+.brand-card:hover{border-color:#B71C1C;transform:translateY(-5px);}
+.brand-header{background:#212121;padding:30px;text-align:center;}
+.brand-header h3{color:#FFFFFF;font-size:1.8rem;letter-spacing:2px;}
+.brand-header .subtitle{color:#B71C1C;font-weight:600;margin-top:5px;}
+.brand-body{padding:25px;}
+.brand-body p{line-height:1.7;margin-bottom:15px;color:#555;}
+.brand-body ul{list-style:none;margin-bottom:15px;}
+.brand-body ul li{padding:8px 0;border-bottom:1px solid #eee;padding-left:20px;position:relative;}
+.brand-body ul li::before{content:'';position:absolute;left:0;top:14px;width:10px;height:10px;background:#B71C1C;border-radius:50;}
+.brand-body .avail{display:inline-block;background:#B71C1C;color:#FFFFFF;padding:6px 15px;border-radius:20px;font-weight:700;font-size:.85rem;}
+.spare-banner{background:#B71C1C;color:#FFFFFF;padding:50px 20px;text-align:center;}
+.spare-banner h2{font-size:2.2rem;margin-bottom:15px;}
+.spare-banner p{font-size:1.1rem;max-width:700px;margin:0 auto 25px;}
+.spare-stats{display:flex;justify-content:center;gap:50px;flex-wrap:wrap;}
+.spare-stat{text-align:center;}
+.spare-stat .num{font-family:'Archivo Black',sans-serif;font-size:2.5rem;}
+.spare-stat p{font-weight:600;margin-top:5px;}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;margin-top:30px;}
+.quick-item{background:#f5f5f5;padding:30px;border-radius:12px;border-left:5px solid #B71C1C;opacity:0;transform:translateX(-20px);transition:.5s;}
+.quick-item.visible{opacity:1;transform:translateX(0);}
+.quick-item h3{color:#B71C1C;margin-bottom:10px;}
+.quick-item p{color:#555;line-height:1.7;}
+.expertise{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:30px;}
+.exp-item{text-align:center;padding:25px;background:#FFFFFF;border-radius:12px;border:2px solid #212121;opacity:0;transform:scale(.9);transition:.5s;}
+.exp-item.visible{opacity:1;transform:scale(1);}
+.exp-item .icon{font-size:2.5rem;margin-bottom:10px;}
+.exp-item h3{font-size:1rem;margin-bottom:5px;color:#B71C1C;}
+.exp-item p{font-size:.9rem;color:#666;}
+.warranty-section{background:#212121;padding:60px 20px;}
+.warranty-section .inner{max-width:1100px;margin:0 auto;}
+.warranty-section h2{color:#FFFFFF;font-size:2.2rem;text-align:center;margin-bottom:40px;}
+.warranty-section h2 span{color:#B71C1C;}
+.warranty-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;}
+.warranty-card{background:rgba(255,255,255,.05);border:2px solid #B71C1C;border-radius:12px;padding:30px;opacity:0;transform:translateY(20px);transition:.5s;}
+.warranty-card.visible{opacity:1;transform:translateY(0);}
+.warranty-card h3{color:#B71C1C;margin-bottom:10px;}
+.warranty-card p{color:#ccc;line-height:1.7;}
+.cta-bar{background:#B71C1C;padding:40px 20px;text-align:center;}
+.cta-bar h2{color:#FFFFFF;font-size:1.8rem;margin-bottom:15px;}
+.cta-bar .btn{display:inline-block;background:#FFFFFF;color:#B71C1C;font-family:'Archivo Black',sans-serif;font-size:1.3rem;padding:15px 40px;border-radius:8px;transition:transform .3s;}
+.cta-bar .btn:hover{transform:scale(1.05);}
+footer{background:#212121;color:#ccc;padding:50px 20px;text-align:center;border-top:2px solid #333;}
+footer .phone{font-family:'Archivo Black',sans-serif;font-size:2rem;color:#B71C1C;margin:15px 0;}
+footer .links-f{display:flex;justify-content:center;gap:20px;margin:20px 0;flex-wrap:wrap;}
+footer .links-f a{color:#ccc;transition:color .3s;}
+footer .links-f a:hover{color:#B71C1C;}
+footer .copy{margin-top:20px;font-size:.85rem;color:#888;}
+@media(max-width:768px){
+.hamburger{display:flex;}nav .links{display:none;}
+.page-hero h1{font-size:2rem;}
+.spare-stats{gap:25px;}
+.spare-stat .num{font-size:2rem;}
+}
+</style>
+</head>
+<body>
+<div class="sticky-phone">
+<span class="pulse-dot"></span>
+<a href="tel:0888999111">АВАРИЙНА ЛИНИЯ: 0888 999 111</a>
+<span class="pulse-dot"></span>
+</div>
+<nav>
+<div class="logo">БЪРЗ КЛИМАТИК 24/7</div>
+<div class="links">
+<a href="index.html">Начало</a>
+<a href="about.html">За нас</a>
+<a href="services.html">Услуги</a>
+<a href="brands.html">Марки</a>
+<a href="contact.html">Контакти</a>
+</div>
+<button class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('active')">
+<span></span><span></span><span></span>
+</button>
+</nav>
+<div class="mobile-menu">
+<a href="index.html" onclick="this.parentElement.classList.remove('active')">Начало</a>
+<a href="about.html" onclick="this.parentElement.classList.remove('active')">За нас</a>
+<a href="services.html" onclick="this.parentElement.classList.remove('active')">Услуги</a>
+<a href="brands.html" onclick="this.parentElement.classList.remove('active')">Марки</a>
+<a href="contact.html" onclick="this.parentElement.classList.remove('active')">Контакти</a>
+</div>
+<section class="page-hero">
+<h1>Марки, които <span>обслужваме</span></h1>
+<p>Ремонтираме всички популярни марки климатици. Разполагаме с резервни части на склад за бърз ремонт без изчакване.</p>
+</section>
+<section class="section">
+<h2>Топ <span>марки</span></h2>
+<div class="brands-grid">
+<div class="brand-card animate">
+<div class="brand-header">
+<h3>DAIKIN</h3>
+<div class="subtitle">Японско качество</div>
+</div>
+<div class="brand-body">
+<p>Daikin е световен лидер в климатичната индустрия. Обслужваме всички модели - от битови сплит системи до VRV мултисистеми.</p>
+<ul>
+<li>Ремонт на инверторни платки</li>
+<li>Дозареждане с R32 и R410A</li>
+<li>Подмяна на компресори</li>
+<li>Гаранционен и извънгаранционен сервиз</li>
+</ul>
+<span class="avail">Части на склад</span>
+</div>
+</div>
+<div class="brand-card animate">
+<div class="brand-header">
+<h3>MITSUBISHI</h3>
+<div class="subtitle">Надеждност и ефективност</div>
+</div>
+<div class="brand-body">
+<p>Mitsubishi Electric и Mitsubishi Heavy Industries - обслужваме и двете линии. Сертифицирани техници с дългогодишен опит.</p>
+<ul>
+<li>Специализирана диагностика с кодове за грешки</li>
+<li>Ремонт на Mr. Slim серията</li>
+<li>Подмяна на четирипътни вентили</li>
+<li>Сервиз на канални системи</li>
+</ul>
+<span class="avail">Части на склад</span>
+</div>
+</div>
+<div class="brand-card animate">
+<div class="brand-header">
+<h3>TOSHIBA</h3>
+<div class="subtitle">Иновации от Япония</div>
+</div>
+<div class="brand-body">
+<p>Toshiba е сред пионерите в инверторната технология. Нашите техници познават всички серии - от Seiya до Shorai Edge.</p>
+<ul>
+<li>Ремонт на инверторни модули</li>
+<li>Подмяна на сензори и термистори</li>
+<li>Сервиз на термопомпи Estia</li>
+<li>Програмиране и настройка</li>
+</ul>
+<span class="avail">Части на склад</span>
+</div>
+</div>
+<div class="brand-card animate">
+<div class="brand-header">
+<h3>FUJITSU</h3>
+<div class="subtitle">Тихо и ефективно</div>
+</div>
+<div class="brand-body">
+<p>Fujitsu General предлага едни от най-тихите климатици на пазара. Обслужваме битови и полупромишлени модели.</p>
+<ul>
+<li>Ремонт на платки за управление</li>
+<li>Подмяна на вентилаторни мотори</li>
+<li>Дозареждане и вакуумиране</li>
+<li>Почистване с пароструйка</li>
+</ul>
+<span class="avail">Части до 48ч</span>
+</div>
+</div>
+<div class="brand-card animate">
+<div class="brand-header">
+<h3>MIDEA</h3>
+<div class="subtitle">Достъпно качество</div>
+</div>
+<div class="brand-body">
+<p>Midea е най-големият производител на климатици в света. Голямо разнообразие от модели на достъпни цени.</p>
+<ul>
+<li>Ремонт на всички битови модели</li>
+<li>Подмяна на компресори и вентилатори</li>
+<li>Ремонт на електронни платки</li>
+<li>Дозареждане с фреон</li>
+</ul>
+<span class="avail">Части на склад</span>
+</div>
+</div>
+</div>
+</section>
+<div class="spare-banner">
+<h2>Резервни части на склад</h2>
+<p>Поддържаме постоянна наличност на най-търсените резервни части за бърз ремонт без чакане на доставки.</p>
+<div class="spare-stats">
+<div class="spare-stat"><div class="num">500+</div><p>Вида резервни части</p></div>
+<div class="spare-stat"><div class="num">5</div><p>Основни марки</p></div>
+<div class="spare-stat"><div class="num">90%</div><p>Ремонт на място</p></div>
+<div class="spare-stat"><div class="num">48ч</div><p>Макс. доставка</p></div>
+</div>
+</div>
+<section class="section">
+<h2>Бърз ремонт за <span>всички марки</span></h2>
+<div class="quick-grid">
+<div class="quick-item animate">
+<h3>Диагностика с оригинален софтуер</h3>
+<p>Използваме диагностични инструменти, специфични за всяка марка, за бързо и точно идентифициране на проблема.</p>
+</div>
+<div class="quick-item animate">
+<h3>Оригинални резервни части</h3>
+<p>Работим само с оригинални части от официални доставчици. Никога не компрометираме качеството с имитации.</p>
+</div>
+<div class="quick-item animate">
+<h3>Сертифицирани техници</h3>
+<p>Нашите техници са преминали обучения при официалните представители на всяка марка, която обслужваме.</p>
+</div>
+<div class="quick-item animate">
+<h3>Ремонт на място</h3>
+<p>В 90% от случаите извършваме ремонта на място при клиента, без да е необходимо демонтиране на климатика.</p>
+</div>
+</div>
+</section>
+<section class="section dark">
+<div class="inner">
+<h2>Нашата <span>експертиза</span></h2>
+<div class="expertise">
+<div class="exp-item animate">
+<div class="icon">&#9889;</div>
+<h3>Инверторни системи</h3>
+<p>Специализиран ремонт на инверторна електроника</p>
+</div>
+<div class="exp-item animate">
+<div class="icon">&#10052;</div>
+<h3>Хладилен кръг</h3>
+<p>Диагностика, запояване, вакуумиране и зареждане</p>
+</div>
+<div class="exp-item animate">
+<div class="icon">&#128268;</div>
+<h3>Електроника</h3>
+<p>Ремонт на платки, сензори и управляващи модули</p>
+</div>
+<div class="exp-item animate">
+<div class="icon">&#128167;</div>
+<h3>Дренаж</h3>
+<p>Отпушване и ремонт на дренажни системи</p>
+</div>
+<div class="exp-item animate">
+<div class="icon">&#127777;</div>
+<h3>Термопомпи</h3>
+<p>Въздух-вода и въздух-въздух системи</p>
+</div>
+<div class="exp-item animate">
+<div class="icon">&#9881;</div>
+<h3>VRV/VRF системи</h3>
+<p>Мултисистеми за търговски обекти</p>
+</div>
+</div>
+</div>
+</section>
+<section class="warranty-section">
+<div class="inner">
+<h2>Гаранционен <span>сервиз</span></h2>
+<div class="warranty-grid">
+<div class="warranty-card animate">
+<h3>Гаранционни ремонти</h3>
+<p>Извършваме гаранционни ремонти за всички марки, които обслужваме. Свържете се с нас с гаранционната карта и фактурата.</p>
+</div>
+<div class="warranty-card animate">
+<h3>Удължена гаранция</h3>
+<p>Предлагаме удължена гаранция на нашите ремонти - от 6 до 24 месеца в зависимост от вида на извършената услуга.</p>
+</div>
+<div class="warranty-card animate">
+<h3>Абонаментно обслужване</h3>
+<p>Годишни абонаментни планове за редовна профилактика и приоритетно аварийно обслужване с отстъпка.</p>
+</div>
+</div>
+</div>
+</section>
+<div class="cta-bar">
+<h2>Нужен ви е спешен ремонт?</h2>
+<a href="tel:0888999111" class="btn">0888 999 111</a>
+</div>
+<footer>
+<h3>БЪРЗ КЛИМАТИК 24/7</h3>
+<div class="phone"><a href="tel:0888999111">0888 999 111</a></div>
+<p>Аварийна климатична помощ - денонощно, без почивен ден</p>
+<div class="links-f">
+<a href="index.html">Начало</a>
+<a href="about.html">За нас</a>
+<a href="services.html">Услуги</a>
+<a href="brands.html">Марки</a>
+<a href="contact.html">Контакти</a>
+</div>
+<p class="copy">&copy; 2026 Бърз Климатик 24/7. Всички права запазени.</p>
+</footer>
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});},{threshold:0.15});
+document.querySelectorAll('.animate').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

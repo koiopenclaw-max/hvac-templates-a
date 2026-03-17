@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Услуги - ТехноКлима БГ</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#0A1628;--turquoise:#4ECDC4;--light:#F7F7F7;--grad:linear-gradient(135deg,#4ECDC4,#2AB7AD);}
+body{font-family:'IBM Plex Sans',sans-serif;color:#333;background:var(--light);overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Saira Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;}
+a{text-decoration:none;color:inherit;}
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+.emergency{background:var(--navy);color:#fff;text-align:center;padding:8px;font-size:.85rem;}
+.emergency a{color:var(--turquoise);font-weight:600;}
+nav{background:rgba(10,22,40,.97);padding:0 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1000;backdrop-filter:blur(10px);}
+.logo{font-family:'Saira Condensed',sans-serif;color:#fff;font-size:1.6rem;font-weight:800;padding:18px 0;}
+.logo span{color:var(--turquoise);}
+.nav-links{display:flex;gap:30px;list-style:none;}
+.nav-links a{color:#ccc;font-size:.95rem;font-weight:500;transition:color .3s;padding:20px 0;display:block;}
+.nav-links a:hover,.nav-links a.active{color:var(--turquoise);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:10px;}
+.hamburger span{width:25px;height:2px;background:#fff;transition:all .3s;}
+.page-hero{background:var(--navy);padding:100px 8% 80px;position:relative;overflow:hidden;text-align:center;}
+.page-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(78,205,196,.1) 1px,transparent 1px);background-size:28px 28px;}
+.page-hero h1{color:#fff;font-size:3rem;position:relative;z-index:2;}
+.page-hero h1 span{color:var(--turquoise);}
+.page-hero p{color:rgba(255,255,255,.6);margin-top:15px;font-size:1.1rem;position:relative;z-index:2;}
+/* Services Detail */
+.services-main{padding:80px 8%;}
+.service-block{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-bottom:70px;padding-bottom:70px;border-bottom:1px solid #e5e5e5;}
+.service-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.service-block:nth-child(even){direction:rtl;}
+.service-block:nth-child(even)>*{direction:ltr;}
+.service-block img{width:100%;height:320px;object-fit:cover;border-radius:12px;}
+.service-info h2{color:var(--navy);font-size:2rem;margin-bottom:15px;}
+.service-info .tag{display:inline-block;background:var(--grad);color:#fff;font-size:.75rem;font-weight:600;padding:4px 14px;border-radius:20px;margin-bottom:15px;text-transform:uppercase;}
+.service-info p{color:#555;line-height:1.8;margin-bottom:12px;}
+.service-info ul{list-style:none;margin-top:15px;}
+.service-info ul li{padding:6px 0;color:#444;font-size:.95rem;}
+.service-info ul li::before{content:'\25B8';color:var(--turquoise);margin-right:10px;font-weight:700;}
+/* Smart Section */
+.smart-integration{background:var(--navy);padding:80px 8%;text-align:center;position:relative;overflow:hidden;}
+.smart-integration::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(78,205,196,.08) 1px,transparent 1px);background-size:25px 25px;}
+.smart-integration h2{color:#fff;font-size:2.4rem;margin-bottom:15px;position:relative;z-index:2;}
+.smart-integration>p{color:rgba(255,255,255,.6);max-width:600px;margin:0 auto 50px;position:relative;z-index:2;}
+.smart-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;position:relative;z-index:2;}
+.smart-card{background:rgba(255,255,255,.05);border:1px solid rgba(78,205,196,.2);border-radius:10px;padding:35px 25px;text-align:center;transition:transform .3s,border-color .3s;}
+.smart-card:hover{transform:translateY(-4px);border-color:var(--turquoise);}
+.smart-card .s-icon{font-size:2rem;margin-bottom:15px;}
+.smart-card h4{color:#fff;margin-bottom:8px;font-size:1.1rem;}
+.smart-card p{color:rgba(255,255,255,.5);font-size:.85rem;line-height:1.6;}
+/* Energy Calc */
+.energy-calc{padding:80px 8%;text-align:center;}
+.energy-calc h2{color:var(--navy);font-size:2.2rem;margin-bottom:15px;}
+.energy-calc>p{color:#666;max-width:600px;margin:0 auto 50px;}
+.calc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:900px;margin:0 auto;}
+.calc-card{background:#fff;border-radius:12px;padding:40px 25px;box-shadow:0 5px 20px rgba(0,0,0,.06);text-align:center;border-top:3px solid var(--turquoise);}
+.calc-card h3{color:var(--turquoise);font-size:2.5rem;margin-bottom:8px;}
+.calc-card h4{color:var(--navy);font-size:1rem;margin-bottom:10px;}
+.calc-card p{color:#666;font-size:.85rem;line-height:1.5;}
+/* Process */
+.process{padding:80px 8%;background:#fff;}
+.process h2{text-align:center;color:var(--navy);font-size:2.2rem;margin-bottom:50px;}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;max-width:1000px;margin:0 auto;}
+.step{text-align:center;position:relative;}
+.step::after{content:'';position:absolute;top:30px;right:-10px;width:calc(100% - 60px);height:2px;background:var(--turquoise);opacity:.3;}
+.step:last-child::after{display:none;}
+.step-num{width:60px;height:60px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Saira Condensed',sans-serif;font-size:1.4rem;font-weight:700;margin:0 auto 15px;}
+.step h4{color:var(--navy);font-size:.95rem;margin-bottom:8px;}
+.step p{color:#777;font-size:.8rem;line-height:1.5;}
+/* CTA */
+.cta-section{background:var(--grad);padding:70px 8%;text-align:center;}
+.cta-section h2{color:#fff;font-size:2.2rem;margin-bottom:15px;}
+.cta-section p{color:rgba(255,255,255,.85);margin-bottom:25px;font-size:1.05rem;}
+.cta-section .btn{display:inline-block;padding:14px 36px;background:#fff;color:var(--navy);font-weight:700;border-radius:6px;transition:transform .3s;font-size:.95rem;}
+.cta-section .btn:hover{transform:translateY(-2px);}
+/* Footer */
+footer{background:var(--navy);color:rgba(255,255,255,.6);padding:60px 8% 30px;}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-bottom:40px;}
+.footer-grid h4{color:#fff;font-size:1.1rem;margin-bottom:15px;}
+.footer-grid p,.footer-grid li{font-size:.9rem;line-height:1.8;list-style:none;}
+.footer-grid a{transition:color .3s;}
+.footer-grid a:hover{color:var(--turquoise);}
+.social-links{display:flex;gap:12px;margin-top:10px;}
+.social-links a{width:36px;height:36px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .3s;}
+.social-links a:hover{background:var(--turquoise);border-color:var(--turquoise);color:var(--navy);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;text-align:center;font-size:.85rem;}
+@media(max-width:768px){
+.hamburger{display:flex;}
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;padding:10px 0;}
+.nav-links.open{display:flex;}
+.nav-links a{padding:14px 25px;}
+.service-block,.service-block:nth-child(even){grid-template-columns:1fr;direction:ltr;}
+.smart-grid,.calc-grid{grid-template-columns:1fr;}
+.steps{grid-template-columns:1fr;max-width:300px;}
+.step::after{display:none;}
+.footer-grid{grid-template-columns:repeat(2,1fr);}
+.page-hero h1{font-size:2.2rem;}
+}
+</style>
+</head>
+<body>
+<div class="emergency">24/7 Аварийна поддръжка: <a href="tel:0899456789">0899 456 789</a> | Безплатен оглед при монтаж</div>
+<nav>
+<a href="index.html" class="logo">Техно<span>Клима</span> БГ</a>
+<ul class="nav-links">
+<li><a href="index.html">Начало</a></li>
+<li><a href="about.html">За нас</a></li>
+<li><a href="services.html" class="active">Услуги</a></li>
+<li><a href="brands.html">Марки</a></li>
+<li><a href="contact.html">Контакти</a></li>
+</ul>
+<div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+<span></span><span></span><span></span>
+</div>
+</nav>
+<section class="page-hero">
+<h1>Нашите <span>Услуги</span></h1>
+<p>Комплексни климатични решения с интеграция към умен дом</p>
+</section>
+<section class="services-main">
+<div class="service-block fade-in">
+<img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=500&fit=crop" alt="Монтаж на климатик">
+<div class="service-info">
+<div class="tag">Най-търсена услуга</div>
+<h2>Монтаж на Климатици</h2>
+<p>Професионален монтаж с вакуумиране, азотна проба за херметичност и пълно тестване на системата. Използваме само оригинални материали и медни тръби с подходяща дебелина.</p>
+<ul>
+<li>Вакуумиране минимум 30 минути</li>
+<li>Азотна проба под налягане 40 бара</li>
+<li>Антивибрационна стойка за външно тяло</li>
+<li>Wi-Fi модул и Smart настройка</li>
+</ul>
+</div>
+</div>
+<div class="service-block fade-in">
+<img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=800&h=500&fit=crop" alt="Сервиз на климатик">
+<div class="service-info">
+<div class="tag">Бърза реакция</div>
+<h2>Сервиз и Поддръжка</h2>
+<p>Професионална диагностика с манометричен блок и електронен детектор за течове. Почистване с паромашина и екологични препарати. Аварийни повиквания до 4 часа.</p>
+<ul>
+<li>Дълбоко почистване с паромашина</li>
+<li>Дозареждане с хладилен агент</li>
+<li>Смяна на филтри и дезинфекция</li>
+<li>24/7 аварийно обслужване</li>
+</ul>
+</div>
+</div>
+<div class="service-block fade-in">
+<img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&h=500&fit=crop" alt="Отопление">
+<div class="service-info">
+<div class="tag">Енергоспестяващо</div>
+<h2>Отоплителни Системи</h2>
+<p>Ефективно отопление с термопомпени системи въздух-вода и въздух-въздух. COP до 5.0, което означава 5 kW топлинна енергия за всеки 1 kW консумиран ток.</p>
+<ul>
+<li>Термопомпи въздух-вода за радиатори</li>
+<li>Подово отопление с термопомпа</li>
+<li>Хибридни системи с газов котел</li>
+<li>Управление чрез смартфон</li>
+</ul>
+</div>
+</div>
+<div class="service-block fade-in">
+<img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&h=500&fit=crop" alt="Вентилация">
+<div class="service-info">
+<div class="tag">Чист въздух</div>
+<h2>Вентилационни Системи</h2>
+<p>Рекуперативни вентилационни системи, които осигуряват постоянен приток на свеж въздух с до 95% рекуперация на топлината. Идеално решение за енергийно ефективни сгради.</p>
+<ul>
+<li>Рекуперация до 95% ефективност</li>
+<li>HEPA филтрация на праха</li>
+<li>CO2 сензор за автоматично управление</li>
+<li>Безшумна работа под 25 dB</li>
+</ul>
+</div>
+</div>
+<div class="service-block fade-in">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=500&fit=crop" alt="Термопомпи">
+<div class="service-info">
+<div class="tag">Бъдещето е сега</div>
+<h2>Термопомпи</h2>
+<p>Високоефективни термопомпи от водещи производители за отопление, охлаждане и битова гореща вода. Субсидии и програми за енергийна ефективност.</p>
+<ul>
+<li>COP до 5.0 при номинални условия</li>
+<li>Работа при -25&deg;C външна температура</li>
+<li>Интеграция с фотоволтаици</li>
+<li>Субсидии по програма за ЕЕ</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="smart-integration fade-in">
+<h2>Smart Home Интеграция</h2>
+<p>Всяка услуга включва възможност за интеграция с вашата система за умен дом</p>
+<div class="smart-grid">
+<div class="smart-card"><div class="s-icon">&#128241;</div><h4>Мобилно Управление</h4><p>Контролирайте климата от всяка точка на света чрез приложение на телефона</p></div>
+<div class="smart-card"><div class="s-icon">&#127908;</div><h4>Гласов Контрол</h4><p>Управлявайте с глас чрез Google Assistant, Alexa или Siri</p></div>
+<div class="smart-card"><div class="s-icon">&#128200;</div><h4>Енергиен Мониторинг</h4><p>Следете консумацията в реално време и оптимизирайте разходите</p></div>
+</div>
+</section>
+<section class="energy-calc fade-in">
+<h2>Спестявания при Инверторни Системи</h2>
+<p>Колко може да спестите годишно при преминаване от стар климатик към нов инверторен</p>
+<div class="calc-grid">
+<div class="calc-card"><h3>680 лв</h3><h4>Апартамент 60 м&sup2;</h4><p>Годишно спестяване при 8 часа работа дневно, сравнение старо/ново оборудване</p></div>
+<div class="calc-card"><h3>1250 лв</h3><h4>Къща 120 м&sup2;</h4><p>Годишно спестяване при мултисплит система с инверторна технология</p></div>
+<div class="calc-card"><h3>3400 лв</h3><h4>Офис 250 м&sup2;</h4><p>Годишно спестяване при VRV система спрямо традиционна климатизация</p></div>
+</div>
+</section>
+<section class="process fade-in">
+<h2>Как Работим</h2>
+<div class="steps">
+<div class="step"><div class="step-num">1</div><h4>Заявка</h4><p>Свържете се онлайн или по телефона</p></div>
+<div class="step"><div class="step-num">2</div><h4>Оглед</h4><p>Безплатен оглед на обекта</p></div>
+<div class="step"><div class="step-num">3</div><h4>Оферта</h4><p>Детайлна оферта до 24 часа</p></div>
+<div class="step"><div class="step-num">4</div><h4>Монтаж</h4><p>Професионален монтаж по стандарт</p></div>
+<div class="step"><div class="step-num">5</div><h4>Гаранция</h4><p>До 5 години пълна гаранция</p></div>
+</div>
+</section>
+<section class="faq-services fade-in" style="padding:80px 8%;background:var(--light);text-align:center;">
+<h2 style="color:var(--navy);font-size:2.2rem;margin-bottom:50px;">Гаранции и Условия</h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:900px;margin:0 auto;">
+<div style="background:#fff;border-radius:12px;padding:35px 25px;box-shadow:0 4px 15px rgba(0,0,0,.05);text-align:center;">
+<div style="font-size:2.5rem;margin-bottom:15px;">&#128274;</div>
+<h3 style="color:var(--navy);font-size:1.1rem;margin-bottom:10px;">5 Години Гаранция</h3>
+<p style="color:#666;font-size:.85rem;line-height:1.6;">Разширена гаранция при монтаж и редовна годишна профилактика от нашия екип</p>
+</div>
+<div style="background:#fff;border-radius:12px;padding:35px 25px;box-shadow:0 4px 15px rgba(0,0,0,.05);text-align:center;">
+<div style="font-size:2.5rem;margin-bottom:15px;">&#128176;</div>
+<h3 style="color:var(--navy);font-size:1.1rem;margin-bottom:10px;">Фиксирана Цена</h3>
+<p style="color:#666;font-size:.85rem;line-height:1.6;">Цената от офертата е окончателна. Без скрити такси и допълнителни разходи</p>
+</div>
+<div style="background:#fff;border-radius:12px;padding:35px 25px;box-shadow:0 4px 15px rgba(0,0,0,.05);text-align:center;">
+<div style="font-size:2.5rem;margin-bottom:15px;">&#128736;</div>
+<h3 style="color:var(--navy);font-size:1.1rem;margin-bottom:10px;">Оригинални Части</h3>
+<p style="color:#666;font-size:.85rem;line-height:1.6;">Използваме само оригинални резервни части и материали от производителя</p>
+</div>
+</div>
+</section>
+<section class="cta-section fade-in">
+<h2>Нуждаете се от Климатично Решение?</h2>
+<p>Свържете се с нас за безплатна консултация и оглед на вашия обект</p>
+<a href="contact.html" class="btn">Заяви Безплатен Оглед</a>
+</section>
+<footer>
+<div class="footer-grid">
+<div><h4>ТехноКлима БГ</h4><p>Интелигентни климатични решения за дома и офиса. Лицензиран инсталатор с над 12 години опит.</p><div class="social-links"><a href="#">Fb</a><a href="#">Ig</a><a href="#">Yt</a></div></div>
+<div><h4>Навигация</h4><ul><li><a href="index.html">Начало</a></li><li><a href="about.html">За нас</a></li><li><a href="services.html">Услуги</a></li><li><a href="brands.html">Марки</a></li><li><a href="contact.html">Контакти</a></li></ul></div>
+<div><h4>Услуги</h4><ul><li><a href="services.html">Монтаж на климатици</a></li><li><a href="services.html">Сервиз и поддръжка</a></li><li><a href="services.html">Термопомпи</a></li><li><a href="services.html">Вентилация</a></li><li><a href="services.html">Умен дом</a></li></ul></div>
+<div><h4>Работно Време</h4><p>Пон - Пет: 08:00 - 18:00</p><p>Събота: 09:00 - 14:00</p><p>Неделя: Почивен ден</p><p style="margin-top:10px;color:var(--turquoise);">Аварийно: 24/7</p><p style="margin-top:10px;">&#9742; <a href="tel:0899456789">0899 456 789</a></p></div>
+</div>
+<div class="footer-bottom">&copy; 2026 ТехноКлима БГ. Всички права запазени.</div>
+</footer>
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

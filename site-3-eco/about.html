@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>За Нас - ЕкоКлимат</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Libre+Franklin:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Libre Franklin',sans-serif;color:#333;overflow-x:hidden;background:#FAFFF7}
+h1,h2,h3,h4,h5{font-family:'Nunito',sans-serif;color:#2D5016}
+a{text-decoration:none;color:inherit}
+.nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(45,80,22,.95);backdrop-filter:blur(8px);padding:0 5%}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;height:70px}
+.nav-logo{font-family:'Nunito',sans-serif;font-size:1.5rem;font-weight:800;color:#E8F5E9;display:flex;align-items:center;gap:8px}
+.nav-logo svg{width:30px;height:30px}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:#E8F5E9;font-size:.95rem;font-weight:500;transition:color .3s;position:relative}
+.nav-links a:hover{color:#A5D6A7}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;width:100%;height:2px;background:#A5D6A7;border-radius:2px}
+.nav-phone{color:#E8F5E9;font-weight:600;background:rgba(255,255,255,.15);padding:8px 16px;border-radius:20px;font-size:.85rem}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+.hamburger span{width:25px;height:2px;background:#E8F5E9;transition:.3s}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;width:100%;background:rgba(45,80,22,.98);padding:20px;flex-direction:column;gap:15px;z-index:999}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:#E8F5E9;font-size:1.1rem;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.page-hero{padding:130px 5% 70px;background:linear-gradient(135deg,#2D5016 0%,#3A6B1E 50%,#4A7C2E 100%);text-align:center;position:relative;overflow:hidden}
+.page-hero h1{color:#fff;font-size:2.8rem;font-weight:800;margin-bottom:15px}
+.page-hero p{color:rgba(255,255,255,.8);font-size:1.1rem;max-width:550px;margin:0 auto}
+.page-hero-blob{position:absolute;width:300px;height:300px;border-radius:50% 40% 60% 50%;background:rgba(232,245,233,.08);top:-80px;right:-50px}
+.page-hero-blob2{position:absolute;width:200px;height:200px;border-radius:40% 60% 50% 50%;background:rgba(232,245,233,.06);bottom:-40px;left:-30px}
+.section{padding:80px 5%}
+.section-title{text-align:center;font-size:2.2rem;margin-bottom:15px}
+.section-sub{text-align:center;color:#666;font-size:1.05rem;max-width:600px;margin:0 auto 50px}
+.mission-section{background:#fff}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;max-width:1100px;margin:0 auto;align-items:center}
+.mission-text h2{font-size:2rem;margin-bottom:20px}
+.mission-text p{color:#555;line-height:1.8;margin-bottom:15px;font-size:1rem}
+.mission-img{border-radius:30px;overflow:hidden;height:400px;position:relative;background:linear-gradient(135deg,#E8F5E9,#C8E6C9)}
+.mission-img img{width:100%;height:100%;object-fit:cover}
+.mission-leaf{position:absolute;bottom:20px;right:20px;opacity:.3}
+.values-section{background:linear-gradient(to bottom,#E8F5E9,#FAFFF7)}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;max-width:1100px;margin:0 auto}
+.value-card{background:#fff;padding:35px;border-radius:24px;box-shadow:0 4px 20px rgba(45,80,22,.08);position:relative;overflow:hidden;transition:all .3s}
+.value-card:hover{transform:translateY(-5px);box-shadow:0 10px 35px rgba(45,80,22,.15)}
+.value-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#2D5016,#4A7C2E)}
+.value-icon{font-size:2.5rem;margin-bottom:15px}
+.value-card h3{font-size:1.2rem;margin-bottom:10px}
+.value-card p{color:#666;font-size:.92rem;line-height:1.7}
+.team-section{background:#fff}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;max-width:1000px;margin:0 auto}
+.team-card{text-align:center;padding:30px;border-radius:24px;background:linear-gradient(135deg,#FAFFF7,#E8F5E9);transition:all .3s}
+.team-card:hover{transform:translateY(-4px)}
+.team-avatar{width:100px;height:100px;border-radius:50%;background:#2D5016;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#E8F5E9;font-family:'Nunito',sans-serif;font-weight:700}
+.team-card h3{font-size:1.1rem;margin-bottom:5px}
+.team-card .role{color:#795548;font-size:.9rem;font-weight:500;margin-bottom:10px}
+.team-card p{color:#666;font-size:.85rem;line-height:1.6}
+.certs-section{background:linear-gradient(135deg,#2D5016,#3A6B1E);padding:80px 5%;color:#fff}
+.certs-section .section-title{color:#E8F5E9}
+.certs-section .section-sub{color:rgba(255,255,255,.7)}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:25px;max-width:1000px;margin:0 auto}
+.cert-card{background:rgba(255,255,255,.1);backdrop-filter:blur(5px);padding:30px;border-radius:20px;text-align:center;border:1px solid rgba(255,255,255,.15);transition:all .3s}
+.cert-card:hover{background:rgba(255,255,255,.18)}
+.cert-icon{font-size:2.5rem;margin-bottom:12px}
+.cert-card h4{color:#E8F5E9;font-size:1rem;margin-bottom:8px}
+.cert-card p{color:rgba(255,255,255,.65);font-size:.85rem;line-height:1.5}
+.impact-section{background:#FAFFF7}
+.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;max-width:1100px;margin:0 auto}
+.impact-card{background:#fff;padding:30px;border-radius:20px;text-align:center;box-shadow:0 4px 15px rgba(45,80,22,.08);border-bottom:4px solid #2D5016;transition:all .3s}
+.impact-card:hover{transform:scale(1.03)}
+.impact-num{font-family:'Nunito',sans-serif;font-size:2.5rem;font-weight:800;color:#2D5016;margin:10px 0}
+.impact-label{color:#795548;font-size:.9rem;font-weight:500}
+.partners-section{background:#fff;text-align:center}
+.partners-list{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;max-width:900px;margin:0 auto}
+.partner-item{background:linear-gradient(135deg,#E8F5E9,#fff);padding:25px 35px;border-radius:16px;border:1px solid #E8F5E9;font-weight:600;color:#2D5016;font-family:'Nunito',sans-serif;transition:all .3s}
+.partner-item:hover{transform:translateY(-3px);box-shadow:0 5px 20px rgba(45,80,22,.12)}
+footer{background:#1A3409;color:rgba(255,255,255,.7);padding:50px 5% 25px}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:35px}
+.footer-col h4{color:#A5D6A7;font-family:'Nunito',sans-serif;font-size:1.1rem;margin-bottom:15px}
+.footer-col p,.footer-col a{font-size:.9rem;line-height:1.8;display:block;color:rgba(255,255,255,.6);transition:color .3s}
+.footer-col a:hover{color:#A5D6A7}
+.footer-eco{text-align:center;margin-top:40px;padding-top:25px;border-top:1px solid rgba(255,255,255,.1);font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.footer-eco svg{width:18px;height:18px;fill:#A5D6A7}
+.fade-in{opacity:0;transform:translateY(30px);transition:all .7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){
+.nav-links,.nav-phone{display:none}
+.hamburger{display:flex}
+.page-hero h1{font-size:2rem}
+.mission-grid{grid-template-columns:1fr;gap:30px}
+.mission-img{height:250px}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+<div class="nav-inner">
+<a href="index.html" class="nav-logo">
+<svg viewBox="0 0 40 40"><path d="M20 4C12 4 6 14 6 22c0 6 4 10 8 12 1-3 3-8 6-12 3 4 5 9 6 12 4-2 8-6 8-12C34 14 28 4 20 4z" fill="#A5D6A7"/><path d="M20 16v16M16 22h8" stroke="#2D5016" stroke-width="2" fill="none"/></svg>
+ЕкоКлимат
+</a>
+<div class="nav-links">
+<a href="index.html">Начало</a>
+<a href="about.html" class="active">За нас</a>
+<a href="services.html">Услуги</a>
+<a href="brands.html">Марки</a>
+<a href="contact.html">Контакти</a>
+</div>
+<a href="tel:0877789012" class="nav-phone">0877 789 012</a>
+<div class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+<span></span><span></span><span></span>
+</div>
+</div>
+</nav>
+<div class="mobile-menu">
+<a href="index.html">Начало</a>
+<a href="about.html">За нас</a>
+<a href="services.html">Услуги</a>
+<a href="brands.html">Марки</a>
+<a href="contact.html">Контакти</a>
+<a href="tel:0877789012">0877 789 012</a>
+</div>
+
+<section class="page-hero">
+<div class="page-hero-blob"></div>
+<div class="page-hero-blob2"></div>
+<h1>За Нас</h1>
+<p>Нашата мисия е да направим всяко домакинство и бизнес по-зелени, по-ефективни и по-комфортни</p>
+</section>
+
+<section class="section mission-section">
+<div class="mission-grid fade-in">
+<div class="mission-text">
+<h2>Нашата Еко Мисия</h2>
+<p>ЕкоКлимат е основана през 2012 г. с ясна визия - да предоставяме климатични решения, които не вредят на планетата. Вярваме, че комфортът и екологията вървят ръка за ръка.</p>
+<p>Всеки наш проект започва с енергиен одит и анализ на въглеродния отпечатък. Предлагаме само технологии с доказана ефективност и минимално въздействие върху околната среда.</p>
+<p>Нашият екип от 25 сертифицирани специалисти споделя обща страст към устойчивото развитие и иновациите в зелените технологии.</p>
+</div>
+<div class="mission-img">
+<img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=600&h=400&fit=crop" alt="Природа и устойчивост">
+<svg class="mission-leaf" width="80" height="80" viewBox="0 0 120 120"><path d="M60 10C30 10 10 40 10 70c0 20 15 35 30 40 3-12 10-28 20-40 10 12 17 28 20 40 15-5 30-20 30-40C110 40 90 10 60 10z" fill="#2D5016"/></svg>
+</div>
+</div>
+</section>
+
+<section class="section values-section">
+<h2 class="section-title fade-in">Нашите Ценности</h2>
+<p class="section-sub fade-in">Принципите, които ръководят всяко наше решение</p>
+<div class="values-grid">
+<div class="value-card fade-in">
+<div class="value-icon">🌿</div>
+<h3>Екологична Отговорност</h3>
+<p>Избираме технологии и методи с минимален въглероден отпечатък. Работим само с еко-сертифицирани продукти и рециклираме 95% от отпадъците си.</p>
+</div>
+<div class="value-card fade-in">
+<div class="value-icon">💡</div>
+<h3>Иновации</h3>
+<p>Постоянно следим развитието на зелените технологии. Инвестираме в обучение и внедряваме най-новите енергийно ефективни решения.</p>
+</div>
+<div class="value-card fade-in">
+<div class="value-icon">🤝</div>
+<h3>Прозрачност</h3>
+<p>Предоставяме детайлен анализ на енергийната ефективност и очакваните спестявания за всеки проект, който реализираме.</p>
+</div>
+</div>
+</section>
+
+<section class="section team-section">
+<h2 class="section-title fade-in">Нашият Екип</h2>
+<p class="section-sub fade-in">Професионалисти, посветени на устойчивото бъдеще</p>
+<div class="team-grid">
+<div class="team-card fade-in">
+<div class="team-avatar">ИП</div>
+<h3>Иван Петров</h3>
+<div class="role">Управител и основател</div>
+<p>15 години опит в климатичната индустрия. Сертифициран енергиен одитор с фокус върху зелени технологии.</p>
+</div>
+<div class="team-card fade-in">
+<div class="team-avatar">МД</div>
+<h3>Мария Димитрова</h3>
+<div class="role">Еко консултант</div>
+<p>Магистър по екология и устойчиво развитие. Ръководи всички зелени инициативи на компанията.</p>
+</div>
+<div class="team-card fade-in">
+<div class="team-avatar">ГС</div>
+<h3>Георги Стоянов</h3>
+<div class="role">Главен инженер</div>
+<p>Специалист по термопомпени системи и геотермална енергия. Сертификат от Daikin Academy.</p>
+</div>
+</div>
+</section>
+
+<section class="certs-section">
+<h2 class="section-title fade-in">Сертификати и Стандарти</h2>
+<p class="section-sub fade-in">Признати от водещи международни организации</p>
+<div class="certs-grid">
+<div class="cert-card fade-in">
+<div class="cert-icon">🏆</div>
+<h4>ISO 14001</h4>
+<p>Система за управление на околната среда</p>
+</div>
+<div class="cert-card fade-in">
+<div class="cert-icon">🌱</div>
+<h4>Green Building</h4>
+<p>Партньор на BGBC за зелено строителство</p>
+</div>
+<div class="cert-card fade-in">
+<div class="cert-icon">⚡</div>
+<h4>F-Gas Сертификат</h4>
+<p>Лицензиран за работа с флуорирани газове</p>
+</div>
+<div class="cert-card fade-in">
+<div class="cert-icon">🛡️</div>
+<h4>Daikin D1 Partner</h4>
+<p>Най-високо ниво на партньорство</p>
+</div>
+</div>
+</section>
+
+<section class="section impact-section">
+<h2 class="section-title fade-in">Нашият Принос</h2>
+<p class="section-sub fade-in">Резултатите, които постигаме заедно с нашите клиенти</p>
+<div class="impact-grid">
+<div class="impact-card fade-in">
+<div style="font-size:2rem">🌳</div>
+<div class="impact-num">2,500</div>
+<div class="impact-label">Засадени дървета</div>
+</div>
+<div class="impact-card fade-in">
+<div style="font-size:2rem">🔋</div>
+<div class="impact-num">1.2 GWh</div>
+<div class="impact-label">Спестена енергия годишно</div>
+</div>
+<div class="impact-card fade-in">
+<div style="font-size:2rem">♻️</div>
+<div class="impact-num">98%</div>
+<div class="impact-label">Рециклирани материали</div>
+</div>
+<div class="impact-card fade-in">
+<div style="font-size:2rem">🏠</div>
+<div class="impact-num">3,400+</div>
+<div class="impact-label">Зелени домове</div>
+</div>
+</div>
+</section>
+
+<section class="section partners-section">
+<h2 class="section-title fade-in">Еко Партньори</h2>
+<p class="section-sub fade-in">Работим с организации, които споделят нашата визия</p>
+<div class="partners-list fade-in">
+<div class="partner-item">Зелени Балкани</div>
+<div class="partner-item">WWF България</div>
+<div class="partner-item">BGBC</div>
+<div class="partner-item">EcoEnergy</div>
+<div class="partner-item">CleanAir Bulgaria</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-inner">
+<div class="footer-col">
+<h4>ЕкоКлимат</h4>
+<p>Вашият партньор за зелени климатични решения. Грижим се за комфорта ви и за бъдещето на планетата.</p>
+</div>
+<div class="footer-col">
+<h4>Навигация</h4>
+<a href="index.html">Начало</a><a href="about.html">За нас</a><a href="services.html">Услуги</a><a href="brands.html">Марки</a><a href="contact.html">Контакти</a>
+</div>
+<div class="footer-col">
+<h4>Контакти</h4>
+<p>бул. Витоша 120, София</p><p>0877 789 012</p><p>info@ekoklimat.bg</p>
+</div>
+<div class="footer-col">
+<h4>Еко Ангажимент</h4>
+<p>Всеки монтаж = 1 засадено дърво. Партньори на Зелени Балкани. Използваме 100% зелена енергия в офиса.</p>
+</div>
+</div>
+<div class="footer-eco">
+<svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.71c.79.47 1.76.71 2.84.71 2.79 0 5.5-1.58 7.39-4.32C19.56 11.85 20.33 7 17 8z"/></svg>
+&copy; 2026 ЕкоКлимат. Зелени решения за устойчиво бъдеще.
+</div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

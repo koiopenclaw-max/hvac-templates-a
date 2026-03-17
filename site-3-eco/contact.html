@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакти - ЕкоКлимат</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Libre+Franklin:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Libre Franklin',sans-serif;color:#333;overflow-x:hidden;background:#FAFFF7}
+h1,h2,h3,h4,h5{font-family:'Nunito',sans-serif;color:#2D5016}
+a{text-decoration:none;color:inherit}
+.nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(45,80,22,.95);backdrop-filter:blur(8px);padding:0 5%}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;height:70px}
+.nav-logo{font-family:'Nunito',sans-serif;font-size:1.5rem;font-weight:800;color:#E8F5E9;display:flex;align-items:center;gap:8px}
+.nav-logo svg{width:30px;height:30px}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:#E8F5E9;font-size:.95rem;font-weight:500;transition:color .3s;position:relative}
+.nav-links a:hover{color:#A5D6A7}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;width:100%;height:2px;background:#A5D6A7;border-radius:2px}
+.nav-phone{color:#E8F5E9;font-weight:600;background:rgba(255,255,255,.15);padding:8px 16px;border-radius:20px;font-size:.85rem}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+.hamburger span{width:25px;height:2px;background:#E8F5E9;transition:.3s}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;width:100%;background:rgba(45,80,22,.98);padding:20px;flex-direction:column;gap:15px;z-index:999}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:#E8F5E9;font-size:1.1rem;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.page-hero{padding:130px 5% 70px;background:linear-gradient(135deg,#2D5016 0%,#3A6B1E 50%,#4A7C2E 100%);text-align:center;position:relative;overflow:hidden}
+.page-hero h1{color:#fff;font-size:2.8rem;font-weight:800;margin-bottom:15px}
+.page-hero p{color:rgba(255,255,255,.8);font-size:1.1rem;max-width:550px;margin:0 auto}
+.page-hero-blob{position:absolute;width:300px;height:300px;border-radius:50% 40% 60% 50%;background:rgba(232,245,233,.08);top:-80px;right:-50px}
+.page-hero-leaf{position:absolute;bottom:10px;left:10%;opacity:.06}
+.section{padding:80px 5%}
+.section-title{text-align:center;font-size:2.2rem;margin-bottom:15px}
+.section-sub{text-align:center;color:#666;font-size:1.05rem;max-width:600px;margin:0 auto 50px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;max-width:1100px;margin:0 auto;align-items:start}
+.form-container{background:#fff;padding:40px;border-radius:24px;box-shadow:0 4px 25px rgba(45,80,22,.1);border:1px solid #E8F5E9}
+.form-container h2{font-size:1.6rem;margin-bottom:8px}
+.form-container p{color:#666;font-size:.9rem;margin-bottom:25px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-weight:600;color:#2D5016;font-family:'Nunito',sans-serif;margin-bottom:6px;font-size:.9rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:2px solid #E8F5E9;border-radius:12px;font-family:'Libre Franklin',sans-serif;font-size:.95rem;transition:border-color .3s;background:#FAFFF7;color:#333}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#2D5016;background:#fff}
+.form-group textarea{height:100px;resize:vertical}
+.form-group select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232D5016' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.btn-submit{width:100%;padding:14px;background:linear-gradient(135deg,#2D5016,#3A6B1E);color:#E8F5E9;font-weight:700;font-family:'Nunito',sans-serif;border:none;border-radius:50px;font-size:1.05rem;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(45,80,22,.3)}
+.btn-submit::after{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,.2);border-radius:50%;transform:translate(-50%,-50%);transition:width .5s,height .5s}
+.btn-submit:active::after{width:300px;height:300px}
+.contact-info{display:flex;flex-direction:column;gap:20px}
+.info-card{background:#fff;padding:25px;border-radius:20px;box-shadow:0 3px 15px rgba(45,80,22,.06);border-left:4px solid #2D5016;display:flex;gap:15px;align-items:flex-start;transition:all .3s}
+.info-card:hover{transform:translateX(5px);box-shadow:0 5px 20px rgba(45,80,22,.1)}
+.info-icon{width:50px;height:50px;background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.info-card h4{font-size:1rem;margin-bottom:4px}
+.info-card p{color:#666;font-size:.9rem;line-height:1.6}
+.info-card a{color:#2D5016;font-weight:600}
+.audit-banner{background:linear-gradient(135deg,#2D5016,#3A6B1E);border-radius:24px;padding:35px;color:#fff;text-align:center;position:relative;overflow:hidden}
+.audit-banner h3{color:#E8F5E9;font-size:1.4rem;margin-bottom:10px}
+.audit-banner p{color:rgba(255,255,255,.8);font-size:.9rem;line-height:1.6;margin-bottom:15px}
+.audit-banner .audit-badge{display:inline-block;background:rgba(255,255,255,.2);padding:8px 20px;border-radius:20px;font-weight:700;font-family:'Nunito',sans-serif;font-size:.95rem;color:#E8F5E9}
+.audit-banner-blob{position:absolute;width:150px;height:150px;border-radius:50% 40% 60% 50%;background:rgba(232,245,233,.08);top:-30px;right:-20px}
+.hours-section{background:#E8F5E9}
+.hours-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;max-width:900px;margin:0 auto}
+.hours-card{background:#fff;padding:30px;border-radius:20px;box-shadow:0 3px 15px rgba(45,80,22,.06)}
+.hours-card h3{margin-bottom:15px;font-size:1.2rem}
+.hours-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E8F5E9;font-size:.9rem}
+.hours-row:last-child{border-bottom:none}
+.hours-day{color:#333;font-weight:500}
+.hours-time{color:#2D5016;font-weight:600}
+.office-section{background:#fff}
+.office-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1100px;margin:0 auto;align-items:center}
+.office-text h2{font-size:1.8rem;margin-bottom:15px}
+.office-text p{color:#555;line-height:1.8;margin-bottom:12px;font-size:.95rem}
+.office-features{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.office-feat{display:flex;align-items:center;gap:6px;background:#E8F5E9;padding:6px 14px;border-radius:20px;font-size:.8rem;font-weight:600;color:#2D5016}
+.office-img{border-radius:24px;overflow:hidden;height:350px;background:linear-gradient(135deg,#E8F5E9,#C8E6C9);position:relative}
+.office-img img{width:100%;height:100%;object-fit:cover}
+.map-section{background:#FAFFF7;text-align:center}
+.map-placeholder{max-width:1000px;margin:0 auto;height:300px;border-radius:24px;overflow:hidden;background:#E8F5E9;display:flex;align-items:center;justify-content:center;border:2px solid #C8E6C9}
+.map-placeholder p{color:#2D5016;font-size:1.1rem;font-weight:600}
+.emergency-section{background:linear-gradient(135deg,#795548,#5D4037);padding:60px 5%;text-align:center;color:#fff}
+.emergency-section h2{color:#E8F5E9;font-size:2rem;margin-bottom:12px}
+.emergency-section p{color:rgba(255,255,255,.7);max-width:500px;margin:0 auto 20px;font-size:1rem}
+.emergency-phone{font-family:'Nunito',sans-serif;font-size:2.5rem;font-weight:800;color:#E8F5E9;display:inline-block;padding:10px 40px;border:3px solid rgba(232,245,233,.4);border-radius:50px;transition:all .3s}
+.emergency-phone:hover{background:rgba(232,245,233,.15);border-color:#E8F5E9}
+footer{background:#1A3409;color:rgba(255,255,255,.7);padding:50px 5% 25px}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:35px}
+.footer-col h4{color:#A5D6A7;font-family:'Nunito',sans-serif;font-size:1.1rem;margin-bottom:15px}
+.footer-col p,.footer-col a{font-size:.9rem;line-height:1.8;display:block;color:rgba(255,255,255,.6);transition:color .3s}
+.footer-col a:hover{color:#A5D6A7}
+.footer-eco{text-align:center;margin-top:40px;padding-top:25px;border-top:1px solid rgba(255,255,255,.1);font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.footer-eco svg{width:18px;height:18px;fill:#A5D6A7}
+.fade-in{opacity:0;transform:translateY(30px);transition:all .7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){
+.nav-links,.nav-phone{display:none}
+.hamburger{display:flex}
+.page-hero h1{font-size:2rem}
+.contact-grid{grid-template-columns:1fr;gap:30px}
+.office-grid{grid-template-columns:1fr;gap:25px}
+.office-img{height:220px}
+.emergency-phone{font-size:1.8rem;padding:8px 25px}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+<div class="nav-inner">
+<a href="index.html" class="nav-logo">
+<svg viewBox="0 0 40 40"><path d="M20 4C12 4 6 14 6 22c0 6 4 10 8 12 1-3 3-8 6-12 3 4 5 9 6 12 4-2 8-6 8-12C34 14 28 4 20 4z" fill="#A5D6A7"/><path d="M20 16v16M16 22h8" stroke="#2D5016" stroke-width="2" fill="none"/></svg>
+ЕкоКлимат
+</a>
+<div class="nav-links">
+<a href="index.html">Начало</a>
+<a href="about.html">За нас</a>
+<a href="services.html">Услуги</a>
+<a href="brands.html">Марки</a>
+<a href="contact.html" class="active">Контакти</a>
+</div>
+<a href="tel:0877789012" class="nav-phone">0877 789 012</a>
+<div class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+<span></span><span></span><span></span>
+</div>
+</div>
+</nav>
+<div class="mobile-menu">
+<a href="index.html">Начало</a><a href="about.html">За нас</a><a href="services.html">Услуги</a><a href="brands.html">Марки</a><a href="contact.html">Контакти</a><a href="tel:0877789012">0877 789 012</a>
+</div>
+
+<section class="page-hero">
+<div class="page-hero-blob"></div>
+<svg class="page-hero-leaf" width="100" height="100" viewBox="0 0 120 120"><path d="M60 10C30 10 10 40 10 70c0 20 15 35 30 40 3-12 10-28 20-40 10 12 17 28 20 40 15-5 30-20 30-40C110 40 90 10 60 10z" fill="#E8F5E9"/></svg>
+<h1>Свържете се с Нас</h1>
+<p>Заявете безплатен оглед или получете персонализирана консултация за вашия проект</p>
+</section>
+
+<section class="section" style="background:#fff">
+<div class="contact-grid">
+<div class="form-container fade-in">
+<h2>Заяви Оглед</h2>
+<p>Попълнете формата и ще се свържем с вас до 2 работни часа</p>
+<form onsubmit="event.preventDefault();alert('Благодарим! Ще се свържем с вас скоро.')">
+<div class="form-group">
+<label for="name">Име и Фамилия</label>
+<input type="text" id="name" name="name" placeholder="Вашето пълно име" required>
+</div>
+<div class="form-group">
+<label for="phone">Телефон</label>
+<input type="tel" id="phone" name="phone" placeholder="08XX XXX XXX" required>
+</div>
+<div class="form-group">
+<label for="address">Адрес на обекта</label>
+<input type="text" id="address" name="address" placeholder="Град, улица, номер" required>
+</div>
+<div class="form-group">
+<label for="service">Тип услуга</label>
+<select id="service" name="service" required>
+<option value="" disabled selected>Изберете услуга</option>
+<option value="montaj">Монтаж на климатик</option>
+<option value="serviz">Сервиз и поддръжка</option>
+<option value="otoplenie">Отоплителна система</option>
+<option value="ventilacia">Вентилационна система</option>
+<option value="termopompa">Термопомпа</option>
+<option value="odit">Енергиен одит</option>
+</select>
+</div>
+<div class="form-group">
+<label for="date">Предпочитана дата</label>
+<input type="date" id="date" name="date">
+</div>
+<div class="form-group">
+<label for="notes">Допълнителна информация</label>
+<textarea id="notes" name="notes" placeholder="Опишете накратко вашите нужди..."></textarea>
+</div>
+<button type="submit" class="btn-submit">Изпрати Заявка</button>
+</form>
+</div>
+
+<div class="contact-info fade-in">
+<div class="info-card">
+<div class="info-icon">📍</div>
+<div>
+<h4>Адрес</h4>
+<p>бул. Витоша 120, ет. 3<br>1463 София, България</p>
+</div>
+</div>
+<div class="info-card">
+<div class="info-icon">📞</div>
+<div>
+<h4>Телефон</h4>
+<p><a href="tel:0877789012">0877 789 012</a><br>Аварийна линия 24/7</p>
+</div>
+</div>
+<div class="info-card">
+<div class="info-icon">✉️</div>
+<div>
+<h4>Имейл</h4>
+<p><a href="mailto:info@ekoklimat.bg">info@ekoklimat.bg</a><br><a href="mailto:service@ekoklimat.bg">service@ekoklimat.bg</a></p>
+</div>
+</div>
+<div class="info-card">
+<div class="info-icon">🕐</div>
+<div>
+<h4>Работно Време</h4>
+<p>Пон - Пет: 08:00 - 18:00<br>Съб: 09:00 - 14:00</p>
+</div>
+</div>
+
+<div class="audit-banner">
+<div class="audit-banner-blob"></div>
+<h3>Безплатен Енергиен Одит</h3>
+<p>Нашите експерти ще анализират енергийната ефективност на вашия дом и ще предложат оптимално еко решение с конкретна прогноза за спестяванията.</p>
+<span class="audit-badge">100% Безплатно</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section office-section">
+<div class="office-grid">
+<div class="office-text fade-in">
+<h2>Нашият Зелен Офис</h2>
+<p>Офисът на ЕкоКлимат е сертифицирана зелена сграда, която отразява нашите ценности. Захранва се изцяло от възобновяема енергия и е оборудвана с най-ефективните HVAC системи.</p>
+<p>Заповядайте на място, за да разгледате демонстрационния ни център с работещи модели на термопомпи, климатици и вентилационни системи от всички наши марки.</p>
+<div class="office-features">
+<span class="office-feat">🌞 Соларни панели</span>
+<span class="office-feat">🌿 Зелен покрив</span>
+<span class="office-feat">♻️ Нулеви отпадъци</span>
+<span class="office-feat">🔋 100% зелена енергия</span>
+<span class="office-feat">🚲 Паркинг за велосипеди</span>
+</div>
+</div>
+<div class="office-img fade-in">
+<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&h=350&fit=crop" alt="Зелен офис ЕкоКлимат">
+</div>
+</div>
+</section>
+
+<section class="section hours-section" style="background:#E8F5E9">
+<h2 class="section-title fade-in">Работно Време</h2>
+<p class="section-sub fade-in">Планирайте вашето посещение или обаждане</p>
+<div class="hours-grid">
+<div class="hours-card fade-in">
+<h3>Офис и Консултации</h3>
+<div class="hours-row"><span class="hours-day">Понеделник - Петък</span><span class="hours-time">08:00 - 18:00</span></div>
+<div class="hours-row"><span class="hours-day">Събота</span><span class="hours-time">09:00 - 14:00</span></div>
+<div class="hours-row"><span class="hours-day">Неделя</span><span class="hours-time">Затворено</span></div>
+</div>
+<div class="hours-card fade-in">
+<h3>Аварийна Служба</h3>
+<div class="hours-row"><span class="hours-day">Понеделник - Неделя</span><span class="hours-time">24 часа / 7 дни</span></div>
+<div class="hours-row"><span class="hours-day">Празнични дни</span><span class="hours-time">24 часа</span></div>
+<div class="hours-row"><span class="hours-day">Аварийна линия</span><span class="hours-time" style="color:#795548">0877 789 012</span></div>
+</div>
+</div>
+</section>
+
+<section class="section map-section">
+<h2 class="section-title fade-in">Къде да ни Намерите</h2>
+<p class="section-sub fade-in">бул. Витоша 120, до метростанция "Витоша"</p>
+<div class="map-placeholder fade-in">
+<p>Вградена карта - бул. Витоша 120, София</p>
+</div>
+</section>
+
+<section class="emergency-section">
+<h2 class="fade-in">Аварийна Линия 24/7</h2>
+<p class="fade-in">Климатикът ви спря? Имате спешен проблем? Обадете се по всяко време - нашият екип е готов да помогне.</p>
+<a href="tel:0877789012" class="emergency-phone fade-in">0877 789 012</a>
+</section>
+
+<footer>
+<div class="footer-inner">
+<div class="footer-col"><h4>ЕкоКлимат</h4><p>Вашият партньор за зелени климатични решения. Грижим се за комфорта ви и за бъдещето на планетата.</p></div>
+<div class="footer-col"><h4>Навигация</h4><a href="index.html">Начало</a><a href="about.html">За нас</a><a href="services.html">Услуги</a><a href="brands.html">Марки</a><a href="contact.html">Контакти</a></div>
+<div class="footer-col"><h4>Контакти</h4><p>бул. Витоша 120, София</p><p>0877 789 012</p><p>info@ekoklimat.bg</p></div>
+<div class="footer-col"><h4>Еко Ангажимент</h4><p>Всеки монтаж = 1 засадено дърво. Партньори на Зелени Балкани. Използваме 100% зелена енергия в офиса.</p></div>
+</div>
+<div class="footer-eco">
+<svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.71c.79.47 1.76.71 2.84.71 2.79 0 5.5-1.58 7.39-4.32C19.56 11.85 20.33 7 17 8z"/></svg>
+&copy; 2026 ЕкоКлимат. Зелени решения за устойчиво бъдеще.
+</div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:0.15});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>За нас - КлимаПро Сервиз</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--petrol:#1B2838;--white:#FFFFFF;--orange:#FF6B35;--orange-dark:#e55a28;--gray:#f4f6f8;--text:#333}
+body{font-family:'Barlow',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+h1,h2,h3,h4{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.emergency-banner{background:#c0392b;color:var(--white);text-align:center;padding:10px 20px;font-weight:600;font-size:0.95rem;position:sticky;top:0;z-index:1001}
+.emergency-banner a{color:var(--white);text-decoration:underline}
+nav{background:var(--petrol);padding:0 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:40px;z-index:1000;height:70px}
+.logo{font-family:'Barlow Condensed',sans-serif;color:var(--white);font-size:1.6rem;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{color:var(--white);font-weight:500;font-size:0.95rem;padding:8px 0;position:relative;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--orange);transition:width .3s}
+.nav-links a:hover{color:var(--orange)}
+.nav-links a:hover::after{width:100%}
+.nav-links a.active{color:var(--orange)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:10px}
+.hamburger span{width:28px;height:3px;background:var(--white);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:110px;left:0;right:0;background:var(--petrol);padding:20px;z-index:999}
+.mobile-menu a{display:block;color:var(--white);padding:12px 20px;font-size:1.1rem;border-bottom:1px solid rgba(255,255,255,0.1)}
+.mobile-menu a:hover{color:var(--orange)}
+/* Page Header */
+.page-header{background:linear-gradient(135deg,var(--petrol) 0%,#0f1c2a 100%);padding:80px 40px;text-align:center;position:relative;overflow:hidden}
+.page-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--orange)}
+.page-header h1{color:var(--white);font-size:3rem;margin-bottom:10px}
+.page-header p{color:rgba(255,255,255,0.7);font-size:1.1rem}
+/* About Intro */
+.about-intro{max-width:1200px;margin:0 auto;padding:80px 40px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-intro img{width:100%;border-radius:12px;box-shadow:0 15px 40px rgba(0,0,0,0.15);object-fit:cover;height:400px}
+.about-text h2{font-size:2.2rem;color:var(--petrol);margin-bottom:20px}
+.about-text .accent{color:var(--orange)}
+.about-text p{color:#555;line-height:1.8;margin-bottom:15px;font-size:1rem}
+.about-text .highlight{border-left:4px solid var(--orange);padding-left:20px;font-style:italic;color:var(--petrol);font-weight:500;margin:25px 0}
+/* Mission */
+.mission{background:var(--gray);padding:80px 40px}
+.mission-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.mission-card{background:var(--white);padding:40px 30px;border-radius:8px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,0.06);transition:all .4s}
+.mission-card:hover{transform:translateY(-6px);box-shadow:0 15px 35px rgba(0,0,0,0.1)}
+.mission-icon{font-size:2.5rem;margin-bottom:15px}
+.mission-card h3{color:var(--petrol);font-size:1.3rem;margin-bottom:12px}
+.mission-card p{color:#666;line-height:1.7;font-size:0.95rem}
+/* Team */
+.team{max-width:1200px;margin:0 auto;padding:80px 40px}
+.section-title{text-align:center;margin-bottom:60px}
+.section-title h2{font-size:2.5rem;color:var(--petrol);margin-bottom:10px}
+.section-title .bar{width:60px;height:4px;background:var(--orange);margin:0 auto}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.team-card{text-align:center;transition:all .3s}
+.team-card:hover{transform:translateY(-5px)}
+.team-photo{width:180px;height:180px;border-radius:50%;margin:0 auto 20px;overflow:hidden;border:4px solid var(--gray);transition:border-color .3s}
+.team-card:hover .team-photo{border-color:var(--orange)}
+.team-photo img{width:100%;height:100%;object-fit:cover}
+.team-card h4{color:var(--petrol);font-size:1.1rem;margin-bottom:5px}
+.team-card p{color:var(--orange);font-size:0.9rem;font-weight:500}
+.team-card .desc{color:#666;font-size:0.85rem;margin-top:8px;font-weight:400}
+/* Certificates */
+.certificates{background:var(--petrol);padding:80px 40px;color:var(--white)}
+.cert-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin-top:50px}
+.cert-card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:30px 20px;text-align:center;transition:all .3s}
+.cert-card:hover{background:rgba(255,107,53,0.15);border-color:var(--orange)}
+.cert-icon{font-size:2.2rem;margin-bottom:12px}
+.cert-card h4{font-size:1rem;margin-bottom:8px;color:var(--white)}
+.cert-card p{color:rgba(255,255,255,0.6);font-size:0.85rem;line-height:1.5}
+/* Stats Bar */
+.stats-bar{background:var(--orange);padding:50px 40px}
+.stats-row{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+.stat-item .num{font-family:'Barlow Condensed',sans-serif;font-size:3.2rem;font-weight:800;color:var(--white)}
+.stat-item .label{color:rgba(255,255,255,0.9);font-size:0.95rem}
+/* Why Us */
+.why-us{max-width:1200px;margin:0 auto;padding:80px 40px}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px}
+.why-item{display:flex;gap:20px;padding:25px;border:1px solid #e8ecf0;border-radius:8px;transition:all .3s}
+.why-item:hover{border-color:var(--orange);box-shadow:0 5px 20px rgba(255,107,53,0.1)}
+.why-num{font-family:'Barlow Condensed',sans-serif;font-size:2.5rem;font-weight:800;color:var(--orange);line-height:1;min-width:50px}
+.why-item h4{color:var(--petrol);font-size:1.1rem;margin-bottom:8px}
+.why-item p{color:#666;font-size:0.9rem;line-height:1.6}
+/* Animations */
+.fade-up{opacity:0;transform:translateY(40px);transition:all .7s ease-out}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-left{opacity:0;transform:translateX(-40px);transition:all .7s ease-out}
+.fade-left.visible{opacity:1;transform:translateX(0)}
+.fade-right{opacity:0;transform:translateX(40px);transition:all .7s ease-out}
+.fade-right.visible{opacity:1;transform:translateX(0)}
+/* Footer */
+footer{background:var(--petrol);color:rgba(255,255,255,0.7);padding:60px 40px 30px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-col h4{color:var(--white);font-size:1.1rem;margin-bottom:20px;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.footer-col p{line-height:1.8;font-size:0.9rem}
+.footer-col a{display:block;padding:4px 0;font-size:0.9rem;transition:color .3s}
+.footer-col a:hover{color:var(--orange)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:25px;text-align:center;font-size:0.85rem}
+@media(max-width:1024px){
+.about-intro{grid-template-columns:1fr}
+.team-grid{grid-template-columns:repeat(2,1fr)}
+.cert-grid{grid-template-columns:repeat(2,1fr)}
+.stats-row{grid-template-columns:repeat(2,1fr);gap:20px}
+.why-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+.mission-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+.nav-links{display:none}
+.hamburger{display:flex}
+nav{padding:0 20px}
+.page-header h1{font-size:2.2rem}
+.team-grid{grid-template-columns:1fr}
+.cert-grid{grid-template-columns:1fr}
+.stats-row{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="emergency-banner">
+  &#128222; Аварийно обслужване: <a href="tel:0888123456">0888 123 456</a> &bull; Работим 24/7, включително празници
+</div>
+
+<nav>
+  <a href="index.html" class="logo">КЛИМА<span>ПРО</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Начало</a></li>
+    <li><a href="about.html" class="active">За нас</a></li>
+    <li><a href="services.html">Услуги</a></li>
+    <li><a href="brands.html">Марки</a></li>
+    <li><a href="contact.html">Контакти</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Начало</a>
+  <a href="about.html">За нас</a>
+  <a href="services.html">Услуги</a>
+  <a href="brands.html">Марки</a>
+  <a href="contact.html">Контакти</a>
+</div>
+
+<section class="page-header">
+  <h1 class="fade-up">За нас</h1>
+  <p class="fade-up">Опознайте екипа зад КлимаПро Сервиз</p>
+</section>
+
+<section class="about-intro">
+  <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80" alt="Екип на КлимаПро" class="fade-left">
+  <div class="about-text fade-right">
+    <h2>Повече от <span class="accent">15 години</span> в сферата на климатизацията</h2>
+    <p>КлимаПро Сервиз е основана през 2009 година с ясната визия да предоставя висококачествени климатични решения за дома и бизнеса. От тогава насам сме обслужили хиляди клиенти в София и страната.</p>
+    <p>Нашият екип от сертифицирани техници притежава богат опит в монтажа, ремонта и поддръжката на всички водещи марки климатици, термопомпи и вентилационни системи.</p>
+    <div class="highlight">
+      "Вярваме, че комфортът не е лукс, а необходимост. Затова работим всеки ден, за да осигурим перфектния климат за нашите клиенти."
+    </div>
+    <p>Инвестираме непрекъснато в обучение, модерно оборудване и нови технологии, за да бъдем винаги крачка напред в индустрията.</p>
+  </div>
+</section>
+
+<section class="mission">
+  <div class="section-title fade-up">
+    <h2>Нашата мисия</h2>
+    <div class="bar"></div>
+  </div>
+  <div class="mission-grid">
+    <div class="mission-card fade-up">
+      <div class="mission-icon">&#127919;</div>
+      <h3>Качество</h3>
+      <p>Използваме само оригинални части и работим по най-високите стандарти в индустрията. Всяка система е монтирана с прецизност и внимание към детайла.</p>
+    </div>
+    <div class="mission-card fade-up">
+      <div class="mission-icon">&#129309;</div>
+      <h3>Надеждност</h3>
+      <p>Спазваме сроковете и ангажиментите си. Нашите клиенти знаят, че могат да разчитат на нас по всяко време, включително при спешни случаи.</p>
+    </div>
+    <div class="mission-card fade-up">
+      <div class="mission-icon">&#128161;</div>
+      <h3>Иновации</h3>
+      <p>Следим последните тенденции в енергийната ефективност и екологичните технологии, за да предлагаме най-модерните решения.</p>
+    </div>
+  </div>
+</section>
+
+<section class="team">
+  <div class="section-title fade-up">
+    <h2>Нашият екип</h2>
+    <div class="bar"></div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card fade-up">
+      <div class="team-photo">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="Георги Иванов">
+      </div>
+      <h4>Георги Иванов</h4>
+      <p>Управител</p>
+      <p class="desc">15+ години опит в HVAC индустрията</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-photo">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" alt="Димитър Петров">
+      </div>
+      <h4>Димитър Петров</h4>
+      <p>Главен техник</p>
+      <p class="desc">Сертифициран от Daikin и Mitsubishi</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-photo">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80" alt="Мария Стоянова">
+      </div>
+      <h4>Мария Стоянова</h4>
+      <p>Офис мениджър</p>
+      <p class="desc">Координация и обслужване на клиенти</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-photo">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80" alt="Стефан Николов">
+      </div>
+      <h4>Стефан Николов</h4>
+      <p>Монтажен техник</p>
+      <p class="desc">Специалист по VRV/VRF системи</p>
+    </div>
+  </div>
+</section>
+
+<section class="certificates">
+  <div class="section-title fade-up">
+    <h2 style="color:var(--white)">Сертификати и квалификации</h2>
+    <div class="bar"></div>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card fade-up">
+      <div class="cert-icon">&#128220;</div>
+      <h4>ISO 9001:2015</h4>
+      <p>Система за управление на качеството в съответствие с международните стандарти</p>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon">&#127981;</div>
+      <h4>F-газ сертификат</h4>
+      <p>Лицензиран за работа с флуорирани парникови газове съгласно EU регулация</p>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon">&#128736;</div>
+      <h4>Оторизиран сервиз</h4>
+      <p>Официален партньор на Daikin, Mitsubishi Electric и Toshiba за България</p>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon">&#127793;</div>
+      <h4>Енергийна ефективност</h4>
+      <p>Сертифицирани за оценка и подобряване на енергийните характеристики на сгради</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats-bar">
+  <div class="stats-row">
+    <div class="stat-item fade-up">
+      <div class="num">15+</div>
+      <div class="label">Години на пазара</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="num">3 200+</div>
+      <div class="label">Завършени проекта</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="num">12</div>
+      <div class="label">Техници в екипа</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="num">5</div>
+      <div class="label">Сервизни автомобила</div>
+    </div>
+  </div>
+</section>
+
+<section class="why-us">
+  <div class="section-title fade-up">
+    <h2>Защо да изберете нас</h2>
+    <div class="bar"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-item fade-up">
+      <div class="why-num">01</div>
+      <div>
+        <h4>Безплатен оглед и консултация</h4>
+        <p>Идваме на място, за да оценим нуждите ви и да предложим оптималното решение без задължение от ваша страна.</p>
+      </div>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">02</div>
+      <div>
+        <h4>Фиксирани цени без изненади</h4>
+        <p>Получавате подробна оферта преди начало на работата. Никакви скрити такси или допълнителни разходи.</p>
+      </div>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">03</div>
+      <div>
+        <h4>Гаранция за качество</h4>
+        <p>Предлагаме разширена гаранция на монтаж и труд, плюс пълна производствена гаранция от марката.</p>
+      </div>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">04</div>
+      <div>
+        <h4>24/7 аварийна поддръжка</h4>
+        <p>В случай на авария, нашият екип е на разположение денонощно, за да възстанови комфорта ви бързо.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>КлимаПро Сервиз</h4>
+      <p>Вашият надежден партньор за климатични решения в София и региона. Над 15 години опит в монтажа и сервиза на климатични системи от водещи световни марки.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <a href="index.html">Начало</a>
+      <a href="about.html">За нас</a>
+      <a href="services.html">Услуги</a>
+      <a href="brands.html">Марки</a>
+      <a href="contact.html">Контакти</a>
+    </div>
+    <div class="footer-col">
+      <h4>Работно време</h4>
+      <p>Понеделник - Петък<br>08:00 - 18:00</p>
+      <p style="margin-top:10px">Събота<br>09:00 - 14:00</p>
+      <p style="margin-top:10px">Неделя<br>Само аварийни</p>
+    </div>
+    <div class="footer-col">
+      <h4>Контакти</h4>
+      <p>&#128222; 0888 123 456</p>
+      <p>&#128231; info@klimapro.bg</p>
+      <p>&#128205; бул. Витоша 120,<br>1000 София</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 КлимаПро Сервиз. Всички права запазени.
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  const m=document.getElementById('mobileMenu');
+  m.style.display=m.style.display==='block'?'none':'block';
+}
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})
+},{threshold:0.15});
+document.querySelectorAll('.fade-up,.fade-left,.fade-right').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

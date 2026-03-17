@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>За Нас - СмартКлима</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Rubik',sans-serif;color:#333;background:#E8EAF6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Exo 2',sans-serif;color:#1A237E}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+nav{background:#1A237E;padding:0 20px;position:fixed;width:100%;top:0;z-index:1000;box-shadow:0 2px 20px rgba(26,35,126,.3)}
+nav .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+nav .logo{font-family:'Exo 2',sans-serif;color:#fff;font-size:1.5rem;font-weight:700}
+nav .logo span{color:#7C4DFF}
+nav ul{list-style:none;display:flex;gap:30px}
+nav ul a{color:#E8EAF6;font-size:.95rem;transition:color .3s}
+nav ul a:hover{color:#7C4DFF}
+.nav-phone{color:#7C4DFF;font-weight:600;font-size:.9rem}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.hamburger span{width:25px;height:3px;background:#fff;border-radius:2px;transition:.3s}
+/* PAGE HEADER */
+.page-header{background:linear-gradient(135deg,#1A237E 0%,#7C4DFF 100%);padding:150px 0 80px;text-align:center}
+.page-header h1{color:#fff;font-size:2.8rem;margin-bottom:15px}
+.page-header p{color:#E8EAF6;font-size:1.1rem;max-width:600px;margin:0 auto}
+/* EXPERTISE */
+.expertise{padding:100px 0}
+.expertise-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.expertise-img{width:100%;height:400px;background:url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600') center/cover;border-radius:20px;box-shadow:0 20px 40px rgba(26,35,126,.15);position:relative;overflow:hidden}
+.expertise-img::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,35,126,.3),rgba(124,77,255,.2));border-radius:20px}
+.expertise-text h2{font-size:2rem;margin-bottom:20px}
+.expertise-text p{color:#666;line-height:1.8;margin-bottom:15px}
+.highlight-box{background:linear-gradient(135deg,#7C4DFF,#B388FF);padding:20px 25px;border-radius:15px;color:#fff;margin-top:20px}
+.highlight-box h4{color:#fff;margin-bottom:8px}
+/* PARTNERSHIPS */
+.partnerships{padding:80px 0;background:#fff}
+.section-title{text-align:center;font-size:2.2rem;margin-bottom:15px}
+.section-subtitle{text-align:center;color:#666;margin-bottom:60px;font-size:1.05rem}
+.partner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.partner-card{background:#E8EAF6;border-radius:20px;padding:40px 30px;text-align:center;transition:transform .3s;opacity:0;transform:translateY(30px)}
+.partner-card.visible{opacity:1;transform:translateY(0);transition:opacity .6s,transform .6s}
+.partner-card:hover{transform:translateY(-5px)}
+.partner-icon{width:80px;height:80px;background:linear-gradient(135deg,#1A237E,#7C4DFF);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.partner-icon svg{width:40px;height:40px;fill:#fff}
+.partner-card h3{margin-bottom:10px;font-size:1.1rem}
+.partner-card p{color:#666;font-size:.9rem;line-height:1.6}
+/* TEAM */
+.team{padding:100px 0}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.team-card{background:#fff;border-radius:20px;overflow:hidden;text-align:center;transition:transform .3s,box-shadow .3s;opacity:0;transform:translateY(30px)}
+.team-card.visible{opacity:1;transform:translateY(0);transition:opacity .6s,transform .6s}
+.team-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(26,35,126,.1)}
+.team-avatar{width:100%;height:200px;background:linear-gradient(135deg,#1A237E,#7C4DFF);display:flex;align-items:center;justify-content:center}
+.team-avatar svg{width:60px;height:60px;fill:#fff;opacity:.7}
+.team-info{padding:25px 20px}
+.team-info h3{font-size:1.05rem;margin-bottom:5px}
+.team-info p{color:#7C4DFF;font-size:.85rem;margin-bottom:10px}
+.team-info span{color:#666;font-size:.82rem;line-height:1.5;display:block}
+/* CERTIFICATIONS */
+.certifications{padding:80px 0;background:linear-gradient(135deg,#1A237E,#7C4DFF)}
+.cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.cert-item{text-align:center;color:#fff;padding:30px 20px;border:1px solid rgba(255,255,255,.2);border-radius:15px;transition:background .3s}
+.cert-item:hover{background:rgba(255,255,255,.1)}
+.cert-item h3{font-size:2rem;color:#fff;margin-bottom:8px}
+.cert-item p{color:#E8EAF6;font-size:.88rem}
+/* VISION */
+.vision{padding:100px 0}
+.vision-content{max-width:800px;margin:0 auto;text-align:center}
+.vision-content h2{font-size:2.2rem;margin-bottom:25px}
+.vision-content p{color:#666;font-size:1.05rem;line-height:1.8;margin-bottom:20px}
+.vision-features{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:40px}
+.vision-feat{background:#fff;padding:30px 20px;border-radius:15px;border-top:3px solid #7C4DFF}
+.vision-feat h4{margin-bottom:8px;font-size:1rem}
+.vision-feat p{color:#666;font-size:.85rem;line-height:1.5}
+/* FOOTER */
+footer{background:#0D1147;padding:60px 0 30px;color:#E8EAF6}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer h4{color:#7C4DFF;font-family:'Exo 2',sans-serif;margin-bottom:15px}
+footer p,footer a{color:#9FA8DA;font-size:.9rem;line-height:1.8}
+footer a:hover{color:#7C4DFF}
+.footer-bottom{border-top:1px solid rgba(124,77,255,.2);padding-top:20px;text-align:center;color:#9FA8DA;font-size:.85rem}
+.hero-btn{display:inline-block;padding:15px 40px;background:linear-gradient(135deg,#7C4DFF,#B388FF);color:#fff;border-radius:50px;font-weight:600;transition:transform .3s,box-shadow .3s}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(124,77,255,.4)}
+@media(max-width:768px){
+  .hamburger{display:flex}
+  nav ul{display:none;position:absolute;top:70px;left:0;width:100%;background:#1A237E;flex-direction:column;padding:20px;gap:15px}
+  nav ul.active{display:flex}
+  .expertise-grid,.partner-grid,.team-grid,.cert-grid,.vision-features,.footer-grid{grid-template-columns:1fr}
+  .page-header h1{font-size:2rem}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .cert-grid{grid-template-columns:1fr 1fr}
+  .nav-phone{display:none}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Смарт<span>Клима</span></a>
+    <ul id="navMenu">
+      <li><a href="index.html">Начало</a></li>
+      <li><a href="about.html">За нас</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="brands.html">Марки</a></li>
+      <li><a href="contact.html">Контакти</a></li>
+    </ul>
+    <span class="nav-phone">0898 555 777</span>
+    <button class="hamburger" onclick="document.getElementById('navMenu').classList.toggle('active')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="page-header">
+  <h1>За Нас</h1>
+  <p>Пионери в интелигентните климатични решения за умния дом в България</p>
+</section>
+
+<section class="expertise">
+  <div class="container">
+    <div class="expertise-grid">
+      <div class="expertise-img"></div>
+      <div class="expertise-text">
+        <h2>Експерти по Умен Дом Климат</h2>
+        <p>СмартКлима е водещата компания в България в областта на интелигентните климатични системи. От 2009 година интегрираме най-новите IoT технологии в климатичните решения за дома и бизнеса.</p>
+        <p>Нашият екип от сертифицирани инженери и програмисти създава цялостни решения, които свързват климатиците, термопомпите и вентилационните системи в единна умна екосистема.</p>
+        <div class="highlight-box">
+          <h4>Нашата мисия</h4>
+          <p>Да направим всеки дом в България умен и енергийно ефективен чрез иновативни климатични технологии.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="partnerships">
+  <div class="container">
+    <h2 class="section-title">Технологични Партньорства</h2>
+    <p class="section-subtitle">Работим с водещите световни марки за умен дом</p>
+    <div class="partner-grid">
+      <div class="partner-card">
+        <div class="partner-icon"><svg viewBox="0 0 24 24"><path d="M1 9l2 2a12.7 12.7 0 0118 0l2-2A15.4 15.4 0 001 9zm4 4l2 2a8.5 8.5 0 0110 0l2-2a11.2 11.2 0 00-14 0zm4 4l3 3 3-3a4.2 4.2 0 00-6 0z"/></svg></div>
+        <h3>IoT Платформи</h3>
+        <p>Сертифицирани партньори на Amazon Alexa, Google Home и Apple HomeKit за пълна интеграция на климатичните системи.</p>
+      </div>
+      <div class="partner-card">
+        <div class="partner-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 00-2 2v12a2 2 0 002 2h4l4 4 4-4h4a2 2 0 002-2V4a2 2 0 00-2-2zm-8 13l-3-3h2V8h2v4h2z"/></svg></div>
+        <h3>Производители</h3>
+        <p>Официални дистрибутори на Daikin, Mitsubishi Electric, Toshiba и Fujitsu с пълна гаранционна поддръжка.</p>
+      </div>
+      <div class="partner-card">
+        <div class="partner-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4zm0 11h7c-.5 4.2-3.3 7.9-7 9.2V12H5V6.3l7-3.1V12z"/></svg></div>
+        <h3>Софтуерни Решения</h3>
+        <p>Разработваме собствени софтуерни платформи за мониторинг и управление на климатични системи в реално време.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team">
+  <div class="container">
+    <h2 class="section-title">Нашият Екип</h2>
+    <p class="section-subtitle">Иновативни специалисти с визия за бъдещето</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg></div>
+        <div class="team-info"><h3>Георги Димитров</h3><p>Главен инженер</p><span>15 години опит в HVAC и IoT интеграции</span></div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#283593,#7C4DFF)"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg></div>
+        <div class="team-info"><h3>Мария Иванова</h3><p>IoT архитект</p><span>Специалист по свързани устройства и протоколи</span></div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1A237E,#536DFE)"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg></div>
+        <div class="team-info"><h3>Петър Стоянов</h3><p>Технически директор</p><span>Експерт по термопомпи и енергийна ефективност</span></div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#4527A0,#7C4DFF)"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg></div>
+        <div class="team-info"><h3>Елена Тодорова</h3><p>Софтуерен разработчик</p><span>Автор на СмартКлима приложението</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="certifications">
+  <div class="container">
+    <h2 class="section-title" style="color:#fff">Сертификати и Постижения</h2>
+    <p class="section-subtitle" style="color:#E8EAF6">Признати от водещите международни организации</p>
+    <div class="cert-grid">
+      <div class="cert-item"><h3>ISO 14001</h3><p>Екологичен мениджмънт</p></div>
+      <div class="cert-item"><h3>F-Gas</h3><p>Европейски сертификат за хладилни агенти</p></div>
+      <div class="cert-item"><h3>KNX</h3><p>Сертифициран партньор за сградна автоматизация</p></div>
+      <div class="cert-item"><h3>EnOcean</h3><p>Безжични IoT сензори и управление</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="vision">
+  <div class="container">
+    <div class="vision-content">
+      <h2>Визия за Бъдещето</h2>
+      <p>Вярваме, че бъдещето на климатичния комфорт е в интелигентните системи, които се учат от навиците ви и се адаптират автоматично. Инвестираме в изкуствен интелект и машинно обучение за създаване на климатични решения от ново поколение.</p>
+      <div class="vision-features">
+        <div class="vision-feat"><h4>AI Оптимизация</h4><p>Алгоритми, които предвиждат нуждите ви и оптимизират комфорта автоматично</p></div>
+        <div class="vision-feat"><h4>Зелена Енергия</h4><p>Интеграция със соларни панели и батерийни системи за нулеви емисии</p></div>
+        <div class="vision-feat"><h4>Предиктивен Сервиз</h4><p>Сензори, които засичат проблеми преди те да се появят и алармират екипа ни</p></div>
+      </div>
+      <a href="contact.html" class="hero-btn" style="margin-top:40px">Свържете се с нас</a>
+    </div>
+  </div>
+</section>
+
+<section class="milestones" style="padding:80px 0;background:#fff">
+  <div class="container">
+    <h2 class="section-title">Нашият Път</h2>
+    <p class="section-subtitle">Ключови моменти в развитието на СмартКлима</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:25px">
+      <div style="text-align:center;padding:30px 20px;background:#E8EAF6;border-radius:15px;border-left:4px solid #7C4DFF">
+        <h3 style="font-size:1.8rem;color:#7C4DFF">2009</h3>
+        <h4 style="font-size:.95rem;margin:8px 0">Основаване</h4>
+        <p style="color:#666;font-size:.85rem;line-height:1.5">Стартирахме като малък екип с голяма визия за умния дом в България</p>
+      </div>
+      <div style="text-align:center;padding:30px 20px;background:#E8EAF6;border-radius:15px;border-left:4px solid #7C4DFF">
+        <h3 style="font-size:1.8rem;color:#7C4DFF">2014</h3>
+        <h4 style="font-size:.95rem;margin:8px 0">IoT Фокус</h4>
+        <p style="color:#666;font-size:.85rem;line-height:1.5">Първи в България интегрирахме IoT технологии в климатичните системи</p>
+      </div>
+      <div style="text-align:center;padding:30px 20px;background:#E8EAF6;border-radius:15px;border-left:4px solid #7C4DFF">
+        <h3 style="font-size:1.8rem;color:#7C4DFF">2019</h3>
+        <h4 style="font-size:.95rem;margin:8px 0">AI Платформа</h4>
+        <p style="color:#666;font-size:.85rem;line-height:1.5">Лансирахме собствена AI платформа за предиктивно управление на климата</p>
+      </div>
+      <div style="text-align:center;padding:30px 20px;background:#E8EAF6;border-radius:15px;border-left:4px solid #7C4DFF">
+        <h3 style="font-size:1.8rem;color:#7C4DFF">2026</h3>
+        <h4 style="font-size:.95rem;margin:8px 0">2500+ Обекта</h4>
+        <p style="color:#666;font-size:.85rem;line-height:1.5">Над 2500 умни инсталации в домове и офиси в цяла България</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><h4>СмартКлима</h4><p>Водещ доставчик на интелигентни климатични решения за умния дом. Иновации, комфорт и енергийна ефективност от 2009 година.</p></div>
+      <div><h4>Навигация</h4><p><a href="index.html">Начало</a></p><p><a href="about.html">За нас</a></p><p><a href="services.html">Услуги</a></p><p><a href="brands.html">Марки</a></p><p><a href="contact.html">Контакти</a></p></div>
+      <div><h4>Услуги</h4><p>Smart Монтаж</p><p>WiFi Интеграция</p><p>Автоматизация</p><p>Дистанционен Сервиз</p></div>
+      <div><h4>Контакти</h4><p>0898 555 777</p><p>info@smartklima.bg</p><p>бул. Технологичен 42</p><p>София 1000</p></div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 СмартКлима. Всички права запазени. Умен Дом Климат.</div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.partner-card, .team-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
